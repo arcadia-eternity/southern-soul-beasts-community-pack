@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "id": "verification",
   "name": "基础包 6.2.1",
-  "packages": { "@arcadia-eternity/data-pack-base": "6.2.1" },
+  "packages": {
+    "@arcadia-eternity/data-pack-base": "6.2.1"
+  },
   "sources": []
 }
