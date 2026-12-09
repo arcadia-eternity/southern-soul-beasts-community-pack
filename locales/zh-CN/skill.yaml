@@ -1,0 +1,154 @@
+skill_zheji:
+  name: 蛰击
+  description: 5%弱化对手物攻1级
+skill_chongxi:
+  name: 虫袭
+  description: 5%弱化对手特攻1级
+skill_chongyu:
+  name: 虫玉
+  description: 强化自身特防1级
+skill_shifuchong:
+  name: 蚀附虫
+  description: 使对手获得1~3层<mark>southern-soul-beasts-community:mark_shifuchong</mark>
+skill_chonghuanshajie:
+  name: 虫唤杀劫
+  description: 引爆对手所有的<mark>southern-soul-beasts-community:mark_shifuchong</mark>
+skill_jichongsha:
+  name: 寄虫杀
+  description: 消耗1层<mark>southern-soul-beasts-community:mark_shifuchong</mark>附加50点固伤
+skill_xuejichong:
+  name: 血祭虫
+  description: 消耗80点体力使对手获得获得5层<mark>southern-soul-beasts-community:mark_shifuchong</mark>
+skill_chongjian:
+  name: 虫茧
+  description: 强化自身物防1级
+skill_shixuezheji:
+  name: 嗜血蛰击
+  description: 恢复造成伤害25%的体力 后出手时效果2倍
+skill_chongqunqinshi:
+  name: 虫群侵蚀
+  description: 使对手获得1~10层<mark>southern-soul-beasts-community:mark_shifuchong</mark> ＞5层时弱化自身双防1级
+skill_chongjingshu:
+  name: 虫净术
+  description: 使自身获得不良免疫
+skill_juqianchongwan:
+  name: 巨钳虫腕
+  description: <guaranteedHit>必中</guaranteedHit> 造成伤害不低于威力
+skill_shihunchongqun:
+  name: 蚀魂虫群
+  description: 50%使对手<mark>mark_zhongdu</mark>
+skill_tunshifuchong:
+  name: 吞蚀腐虫
+  description: 强化自身双防1级并恢复自身最大体力的12% 最多85点
+skill_shichongfenlie:
+  name: 蚀虫分裂
+  description: 使对手的<mark>southern-soul-beasts-community:mark_shifuchong</mark>层数翻倍
+skill_chongqunbilei:
+  name: 虫群壁垒
+  description: 弱化自身全能力2级并获得<mark>southern-soul-beasts-community:mark_chongqunbilei</mark> 具有单项6级弱化时无效
+skill_shishen:
+  name: 蚀神
+  description: 造成伤害不低于200点
+skill_yizhao:
+  name: 翼爪
+  description: 5%<debuff>弱化对手物防1级</debuff>
+skill_fengxi:
+  name: 风袭
+  description: 5%<debuff>弱化对手特攻1级</debuff>
+skill_tafeng:
+  name: 踏风
+  description: <buff>强化自身速度1级</buff>
+skill_niliufeng:
+  name: 逆流风
+  description: 使对手获得<mark>southern-soul-beasts-community:mark_niliufeng</mark>
+skill_shunshiqiangxi:
+  name: 顺势强袭
+  description: 对手具有<mark>southern-soul-beasts-community:mark_niliufeng</mark>时附加<damage>70点固伤</damage>
+skill_tongli:
+  name: 瞳力
+  description: <debuff>弱化对手双防1级</debuff>
+skill_qiangjingfeng:
+  name: 强劲风
+  description: 使自身获得<mark>southern-soul-beasts-community:mark_qiangjingfeng</mark>
+skill_jufengjuan:
+  name: 飓风卷
+  description: 使自身获得<mark>southern-soul-beasts-community:mark_jufengxiao</mark>
+skill_qiangjingxi:
+  name: 强劲袭
+  description: 先出手时<crit>暴击率增加75%</crit>
+skill_jufengxiao:
+  name: 飓风啸
+  description: 后出手时<heal>恢复造成伤害25%的体力</heal>
+skill_qiangjin:
+  name: 强劲
+  description: 先出手时<buff>强化自身特攻1级</buff>
+skill_jufengjie:
+  name: 飓风劫
+  description: 后出手时<guaranteedHit>必中</guaranteedHit>
+skill_jufenglongjuan:
+  name: 飓风龙卷
+  description: 使对手<mark>southern-soul-beasts-community:mark_ganlie</mark>
+skill_kuangfengchao:
+  name: 狂风潮
+  description: 附加<damage>速度值25%的伤害</damage> 最多150点
+skill_jingfengjuan:
+  name: 净风卷
+  description: 清除对手强化
+skill_tongshi:
+  name: 瞳噬
+  description: 使自身获得<mark>southern-soul-beasts-community:mark_tongshi</mark>
+skill_tongshen:
+  name: 瞳神
+  description: 造成伤害不低于<damage>200点</damage>
+skill_yinianquan:
+  name: 意念拳
+  description: 吸收对手物防强化
+skill_yiniandan:
+  name: 意念弹
+  description: 吸收对手特防强化
+skill_fuhelichang:
+  name: 复合力场
+  description: 使自身获得<mark>southern-soul-beasts-community:mark_fuhelichang</mark>
+skill_dianchangli:
+  name: 电场力
+  description: 具有<mark>southern-soul-beasts-community:mark_fuhelichang</mark>时使对手获得层数2倍回合数的<mark>mark_mabi</mark> 对虫/电/地面/超能/光/特质/精灵王/上古系无效
+skill_cichangli:
+  name: 磁场力
+  description: 具有1/2/3层<mark>southern-soul-beasts-community:mark_fuhelichang</mark>时使对手<mark>mark_mabi</mark>6/4/2回合 对虫/电/地面/超能/光/特质/精灵王/上古系无效
+skill_niuqulichang:
+  name: 扭曲力场
+  description: 使自身获得<mark>southern-soul-beasts-community:mark_niuqulichang</mark>
+skill_zhonglichang:
+  name: 重力场
+  description: 每层<mark>southern-soul-beasts-community:mark_fuhelichang</mark>使对手获得1回合<mark>southern-soul-beasts-community:mark_zhonglichang</mark>
+    对手具有<mark>southern-soul-beasts-community:mark_niuqulichang</mark>时效果2倍
+skill_gaoyachang:
+  name: 高压场
+  description: 对手<mark>mark_mabi</mark>时强化自身物攻1级 对手具有<mark>southern-soul-beasts-community:mark_niuqulichang</mark>时强化自身物防1级
+skill_gaorechang:
+  name: 高热场
+  description: 对手<mark>mark_mabi</mark>时强化自身特防1级 对手具有<mark>southern-soul-beasts-community:mark_niuqulichang</mark>时强化自身特攻1级
+skill_wujinlichang:
+  name: 无尽力场
+  description: 使自身获得<mark>southern-soul-beasts-community:mark_fuhelichang</mark> <mark>southern-soul-beasts-community:mark_niuqulichang</mark>
+skill_lichangxian:
+  name: 力场线
+  description: 60%强化自身物攻1级 60%强化自身特攻1级 每层<mark>southern-soul-beasts-community:mark_fuhelichang</mark>会额外判定1次几率
+skill_shiyinglichang:
+  name: 适应力场
+  description: 使自身获得<mark>southern-soul-beasts-community:mark_shiyinglichang</mark>
+skill_qusuhundun:
+  name: 曲速混沌
+  description: 使对手获得<mark>southern-soul-beasts-community:mark_hunluanlichang</mark>
+skill_qusutiaoyue:
+  name: 曲速跳跃
+  description: 弱化双方双防1级 先出手时清除<mark>southern-soul-beasts-community:mark_niuqulichang</mark>
+skill_xiangweiwenluan:
+  name: 相位紊乱
+  description: 转移自身<mark>southern-soul-beasts-community:mark_niuqulichang</mark> 对手<mark>mark_mabi</mark>时使对手<mark>mark_hunluan</mark>
+skill_zhulizhongchui:
+  name: 助力重锤
+  description: 先出手时每层<mark>southern-soul-beasts-community:mark_fuhelichang</mark>对虫/电/地面/超能/光/特质/精灵王/上古系增加80%威力
+skill_yuanshen:
+  name: 原神
+  description: 造成伤害不低于200点

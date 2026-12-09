@@ -1,0 +1,54 @@
+schemaVersion: 1
+id: blue
+name: Blue
+team:
+- name: 瞳魂兽
+  species: southern-soul-beasts-community:pet_tonghunshou
+  level: 100
+  nature: Hardy
+  skills:
+  - southern-soul-beasts-community:skill_niliufeng
+  - southern-soul-beasts-community:skill_shunshiqiangxi
+  - southern-soul-beasts-community:skill_qiangjingfeng
+  - southern-soul-beasts-community:skill_qiangjingxi
+  evs:
+    hp: 0
+    atk: 0
+    def: 0
+    spa: 0
+    spd: 0
+    spe: 0
+  ivs:
+    hp: 31
+    atk: 31
+    def: 31
+    spa: 31
+    spd: 31
+    spe: 31
+  ability: southern-soul-beasts-community:mark_ability_huntong
+  emblem: southern-soul-beasts-community:mark_emblem_fengtong
+- name: 原魂兽
+  species: southern-soul-beasts-community:pet_yuanhunshou
+  level: 100
+  nature: Hardy
+  skills:
+  - southern-soul-beasts-community:skill_fuhelichang
+  - southern-soul-beasts-community:skill_dianchangli
+  - southern-soul-beasts-community:skill_wujinlichang
+  - southern-soul-beasts-community:skill_shiyinglichang
+  evs:
+    hp: 0
+    atk: 0
+    def: 0
+    spa: 0
+    spd: 0
+    spe: 0
+  ivs:
+    hp: 31
+    atk: 31
+    def: 31
+    spa: 31
+    spd: 31
+    spe: 31
+  ability: southern-soul-beasts-community:mark_ability_shenyuan
+  emblem: southern-soul-beasts-community:mark_emblem_xinzhi

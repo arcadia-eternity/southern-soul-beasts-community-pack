@@ -1,0 +1,153 @@
+- id: skill_yizhao
+  element: Normal
+  category: Physical
+  power: 50
+  rage: 0
+  accuracy: 100
+  effect:
+    - effect_skill_reduce_opponent_def_1_stage_5_percent
+- id: skill_fengxi
+  element: Wind
+  category: Special
+  power: 65
+  rage: 5
+  accuracy: 100
+  effect:
+    - effect_skill_reduce_opponent_spa_1_stage_5_percent
+- id: skill_tafeng
+  element: Wind
+  category: Status
+  power: 0
+  rage: 10
+  accuracy: 100
+  target: self
+  effect:
+    - effect_skill_raise_spe_1_stage
+- id: skill_niliufeng
+  element: Wind
+  category: Special
+  power: 70
+  rage: 10
+  accuracy: 100
+  behaviors:
+    - useId: inflict-reverse-wind
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: inflict-reverse-wind } }
+- id: skill_shunshiqiangxi
+  element: Wind
+  category: Special
+  power: 75
+  rage: 15
+  accuracy: 100
+  behaviors:
+    - useId: deal-70-to-reverse-wind-target
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: deal-70-to-reverse-wind-target } }
+- id: skill_tongli
+  element: Wind
+  category: Status
+  power: 0
+  rage: 20
+  accuracy: 100
+  effect:
+    - effect_skill_reduce_opponent_def_1_stage
+    - effect_skill_reduce_opponent_spd_1_stage
+- id: skill_qiangjingfeng
+  element: Wind
+  category: Status
+  power: 0
+  rage: 15
+  accuracy: 100
+  target: self
+  behaviors:
+    - useId: grant-strong-wind
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: grant-strong-wind } }
+- id: skill_jufengjuan
+  element: Wind
+  category: Status
+  power: 0
+  rage: 15
+  accuracy: 100
+  target: self
+  behaviors:
+    - useId: grant-hurricane
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: grant-hurricane } }
+- id: skill_qiangjingxi
+  element: Wind
+  category: Special
+  power: 90
+  rage: 20
+  accuracy: 95
+  behaviors:
+    - useId: add-75-crit-if-first
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: add-75-crit-if-first } }
+- id: skill_jufengxiao
+  element: Wind
+  category: Special
+  power: 95
+  rage: 20
+  accuracy: 95
+  behaviors:
+    - useId: heal-quarter-damage-if-last
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: heal-quarter-damage-if-last } }
+- id: skill_qiangjin
+  element: Wind
+  category: Physical
+  power: 90
+  rage: 25
+  accuracy: 95
+  behaviors:
+    - useId: raise-special-attack-if-first
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: raise-special-attack-if-first } }
+- id: skill_jufengjie
+  element: Wind
+  category: Special
+  power: 100
+  rage: 25
+  accuracy: 100
+  behaviors:
+    - useId: sure-hit-if-last
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: sure-hit-if-last } }
+- id: skill_jufenglongjuan
+  element: Wind
+  category: Climax
+  power: 175
+  rage: 100
+  accuracy: 100
+  behaviors:
+    - useId: inflict-dry-crack
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: inflict-dry-crack } }
+- id: skill_kuangfengchao
+  element: Wind
+  category: Special
+  power: 100
+  rage: 30
+  accuracy: 95
+  behaviors:
+    - useId: add-speed-quarter-damage-up-to-150
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: add-speed-quarter-damage-up-to-150 } }
+- id: skill_jingfengjuan
+  element: Wind
+  category: Physical
+  power: 100
+  rage: 25
+  accuracy: 95
+  effect:
+    - effect_skill_opponent_clear_stage
+- id: skill_tongshi
+  element: Wind
+  category: Status
+  power: 0
+  rage: 20
+  accuracy: 100
+  target: self
+  behaviors:
+    - useId: grant-status-immunity-five-turns
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: grant-status-immunity-five-turns } }
+- id: skill_tongshen
+  element: Wind
+  category: Climax
+  power: 200
+  rage: 100
+  accuracy: 100
+  behaviors:
+    - useId: min-damage-200
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: min-damage-200 } }

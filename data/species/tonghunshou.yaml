@@ -1,0 +1,63 @@
+id: pet_tonghunshou
+num: 739
+element: Wind
+baseStats: { hp: 190, atk: 175, def: 160, spa: 180, spd: 160, spe: 170 }
+heightRange: [105, 110]
+weightRange: [60, 65]
+genderRatio: [0, 10]
+ability:
+  - { $ref: { projectId: southern-soul-beasts-community, kind: mark, id: mark_ability_huntong } }
+emblem:
+  - { $ref: { projectId: southern-soul-beasts-community, kind: mark, id: mark_emblem_fengtong } }
+learnable_skills:
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_yizhao } }
+    level: 1
+    hidden: false
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_fengxi } }
+    level: 5
+    hidden: false
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_tafeng } }
+    level: 10
+    hidden: false
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_niliufeng } }
+    level: 15
+    hidden: false
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_shunshiqiangxi } }
+    level: 20
+    hidden: false
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_tongli } }
+    level: 25
+    hidden: false
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_qiangjingfeng } }
+    level: 30
+    hidden: false
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_jufengjuan } }
+    level: 35
+    hidden: false
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_qiangjingxi } }
+    level: 40
+    hidden: false
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_jufengxiao } }
+    level: 45
+    hidden: false
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_qiangjin } }
+    level: 50
+    hidden: false
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_jufengjie } }
+    level: 55
+    hidden: false
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_jufenglongjuan } }
+    level: 60
+    hidden: false
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_kuangfengchao } }
+    level: 60
+    hidden: true
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_jingfengjuan } }
+    level: 60
+    hidden: true
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_tongshi } }
+    level: 60
+    hidden: true
+  - skill_id: { $ref: { projectId: southern-soul-beasts-community, kind: skill, id: skill_tongshen } }
+    level: 60
+    hidden: true

@@ -1,0 +1,234 @@
+- id: skill_yinianquan
+  element: Psychic
+  category: Physical
+  power: 65
+  rage: 5
+  accuracy: 100
+  behaviors:
+  - useId: absorb-defense
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: absorb-defense
+- id: skill_yiniandan
+  element: Psychic
+  category: Special
+  power: 65
+  rage: 5
+  accuracy: 100
+  behaviors:
+  - useId: absorb-special-defense
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: absorb-special-defense
+- id: skill_fuhelichang
+  element: Psychic
+  category: Status
+  power: 0
+  rage: 10
+  accuracy: 100
+  target: self
+  behaviors:
+  - useId: grant-compound-field
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: grant-compound-field
+- id: skill_dianchangli
+  element: Psychic
+  category: Special
+  power: 90
+  rage: 20
+  accuracy: 100
+  behaviors:
+  - useId: paralyze-by-strength
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: paralyze-by-strength
+- id: skill_cichangli
+  element: Psychic
+  category: Physical
+  power: 90
+  rage: 20
+  accuracy: 100
+  behaviors:
+  - useId: paralyze-by-inverse-strength
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: paralyze-by-inverse-strength
+- id: skill_niuqulichang
+  element: Psychic
+  category: Status
+  power: 0
+  rage: 15
+  accuracy: 100
+  target: self
+  behaviors:
+  - useId: grant-warp-field
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: grant-warp-field
+- id: skill_zhonglichang
+  element: Psychic
+  category: Status
+  power: 0
+  rage: 25
+  accuracy: 100
+  behaviors:
+  - useId: trap-by-strength
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: trap-by-strength
+- id: skill_gaoyachang
+  element: Psychic
+  category: Physical
+  power: 115
+  rage: 30
+  accuracy: 100
+  behaviors:
+  - useId: raise-physical-stages-by-field
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: raise-physical-stages-by-field
+- id: skill_gaorechang
+  element: Psychic
+  category: Special
+  power: 115
+  rage: 30
+  accuracy: 100
+  behaviors:
+  - useId: raise-special-stages-by-field
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: raise-special-stages-by-field
+- id: skill_wujinlichang
+  element: Psychic
+  category: Status
+  power: 0
+  rage: 25
+  accuracy: 100
+  target: self
+  behaviors:
+  - useId: grant-compound-field
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: grant-compound-field
+  - useId: grant-warp-field
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: grant-warp-field
+- id: skill_lichangxian
+  element: Psychic
+  category: Status
+  power: 0
+  rage: 35
+  accuracy: 100
+  target: self
+  behaviors:
+  - useId: roll-offenses-by-strength
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: roll-offenses-by-strength
+- id: skill_shiyinglichang
+  element: Psychic
+  category: Status
+  power: 0
+  rage: 15
+  accuracy: 100
+  target: self
+  behaviors:
+  - useId: grant-adaptive-field
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: grant-adaptive-field
+- id: skill_qusuhundun
+  element: Psychic
+  category: Climax
+  power: 175
+  rage: 100
+  accuracy: 100
+  sureHit: true
+  behaviors:
+  - useId: inflict-chaos-field
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: inflict-chaos-field
+- id: skill_qusutiaoyue
+  element: Psychic
+  category: Status
+  power: 0
+  rage: 10
+  accuracy: 100
+  behaviors:
+  - useId: lower-defenses-clear-warp-if-first
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: lower-defenses-clear-warp-if-first
+- id: skill_xiangweiwenluan
+  element: Psychic
+  category: Special
+  power: 130
+  rage: 40
+  accuracy: 100
+  behaviors:
+  - useId: transfer-warp-confuse-paralyzed
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: transfer-warp-confuse-paralyzed
+- id: skill_zhulizhongchui
+  element: Psychic
+  category: Physical
+  power: 130
+  rage: 40
+  accuracy: 100
+  behaviors:
+  - useId: boost-first-hit-against-resistance
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: boost-first-hit-against-resistance
+- id: skill_yuanshen
+  element: Psychic
+  category: Climax
+  power: 200
+  rage: 100
+  accuracy: 100
+  sureHit: true
+  behaviors:
+  - useId: min-damage-200
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: min-damage-200

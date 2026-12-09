@@ -1,0 +1,201 @@
+- id: skill_zheji
+  element: Normal
+  category: Physical
+  power: 50
+  rage: 0
+  accuracy: 100
+  effect:
+    - effect_skill_reduce_opponent_atk_1_stage_5_percent
+- id: skill_chongxi
+  element: Bug
+  category: Special
+  power: 65
+  rage: 5
+  accuracy: 100
+  effect:
+    - effect_skill_reduce_opponent_spa_1_stage_5_percent
+- id: skill_chongyu
+  element: Bug
+  category: Status
+  power: 0
+  rage: 10
+  accuracy: 100
+  target: self
+  effect:
+    - effect_skill_raise_spd_1_stage
+- id: skill_shifuchong
+  element: Bug
+  category: Status
+  power: 0
+  rage: 15
+  accuracy: 100
+  behaviors:
+    - useId: infest-one-to-three
+      definitionId:
+        $ref:
+          projectId: southern-soul-beasts-community
+          kind: behavior
+          id: infest-one-to-three
+- id: skill_chonghuanshajie
+  element: Bug
+  category: Status
+  power: 0
+  rage: 10
+  accuracy: 100
+  behaviors:
+    - useId: detonate-parasites
+      definitionId:
+        $ref:
+          projectId: southern-soul-beasts-community
+          kind: behavior
+          id: detonate-parasites
+- id: skill_jichongsha
+  element: Bug
+  category: Physical
+  power: 85
+  rage: 20
+  accuracy: 95
+  behaviors:
+    - useId: spend-parasite-for-fifty
+      definitionId:
+        $ref:
+          projectId: southern-soul-beasts-community
+          kind: behavior
+          id: spend-parasite-for-fifty
+- id: skill_xuejichong
+  element: Bug
+  category: Status
+  power: 0
+  rage: 15
+  accuracy: 100
+  behaviors:
+    - useId: pay-eighty-hp-to-infest
+      definitionId:
+        $ref:
+          projectId: southern-soul-beasts-community
+          kind: behavior
+          id: pay-eighty-hp-to-infest
+- id: skill_chongjian
+  element: Bug
+  category: Status
+  power: 0
+  rage: 10
+  accuracy: 100
+  target: self
+  effect:
+    - effect_skill_raise_def_1_stage
+- id: skill_shixuezheji
+  element: Bug
+  category: Physical
+  power: 90
+  rage: 20
+  accuracy: 95
+  behaviors:
+    - useId: drain-quarter-double-when-last
+      definitionId:
+        $ref:
+          projectId: southern-soul-beasts-community
+          kind: behavior
+          id: drain-quarter-double-when-last
+- id: skill_chongqunqinshi
+  element: Bug
+  category: Status
+  power: 0
+  rage: 20
+  accuracy: 100
+  behaviors:
+    - useId: infest-up-to-ten-and-lower-defenses
+      definitionId:
+        $ref:
+          projectId: southern-soul-beasts-community
+          kind: behavior
+          id: infest-up-to-ten-and-lower-defenses
+- id: skill_chongjingshu
+  element: Bug
+  category: Status
+  power: 0
+  rage: 20
+  accuracy: 100
+  target: self
+  effect:
+    - effect_skill_add_mark_mianyibuliang
+- id: skill_juqianchongwan
+  element: Bug
+  category: Physical
+  power: 100
+  rage: 25
+  accuracy: 95
+  sureHit: true
+  behaviors:
+    - useId: damage-floor-at-power
+      definitionId:
+        $ref:
+          projectId: southern-soul-beasts-community
+          kind: behavior
+          id: damage-floor-at-power
+- id: skill_shihunchongqun
+  element: Bug
+  category: Climax
+  power: 175
+  rage: 100
+  accuracy: 100
+  sureHit: true
+  effect:
+    - effect_skill_add_mark_opponent_zhongdu_50_percent
+- id: skill_tunshifuchong
+  element: Bug
+  category: Status
+  power: 0
+  rage: 30
+  accuracy: 100
+  target: self
+  effect:
+    - effect_skill_raise_def_and_spd_1_stage
+  behaviors:
+    - useId: heal-twelve-percent-capped-eighty-five
+      definitionId:
+        $ref:
+          projectId: southern-soul-beasts-community
+          kind: behavior
+          id: heal-twelve-percent-capped-eighty-five
+- id: skill_shichongfenlie
+  element: Bug
+  category: Special
+  power: 80
+  rage: 20
+  accuracy: 95
+  behaviors:
+    - useId: double-parasites
+      definitionId:
+        $ref:
+          projectId: southern-soul-beasts-community
+          kind: behavior
+          id: double-parasites
+- id: skill_chongqunbilei
+  element: Bug
+  category: Status
+  power: 0
+  rage: 20
+  accuracy: 100
+  target: self
+  behaviors:
+    - useId: lower-stages-to-gain-barrier
+      definitionId:
+        $ref:
+          projectId: southern-soul-beasts-community
+          kind: behavior
+          id: lower-stages-to-gain-barrier
+- id: skill_shishen
+  element: Bug
+  category: Climax
+  power: 200
+  rage: 100
+  accuracy: 100
+  sureHit: true
+  behaviors:
+    - useId: min-damage-200
+      definitionId:
+        $ref:
+          projectId: southern-soul-beasts-community
+          kind: behavior
+          id: min-damage-200

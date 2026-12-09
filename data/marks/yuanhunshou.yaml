@@ -1,0 +1,102 @@
+- id: mark_ability_shenyuan
+  config:
+    persistent: true
+    keepOnSwitchOut: true
+    destroyable: false
+  tags:
+  - ability
+  effect:
+  - effect_mark_immune_exceptional
+  behaviors:
+  - useId: heal-sixteenth-on-attack
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: heal-sixteenth-on-attack
+- id: mark_emblem_xinzhi
+  config:
+    persistent: true
+    keepOnSwitchOut: true
+    destroyable: false
+  tags:
+  - emblem
+  behaviors:
+  - useId: grant-mental-domain-on-entry
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: grant-mental-domain-on-entry
+- id: mark_fuhelichang
+  config:
+    persistent: false
+    duration: 10
+    stackable: true
+    maxStacks: 4
+    stackStrategy: replace
+  behaviors:
+  - useId: compound-field-strength
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: compound-field-strength
+- id: mark_niuqulichang
+  config:
+    persistent: true
+  behaviors:
+  - useId: warped-stage-changes
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: warped-stage-changes
+- id: mark_zhonglichang
+  config:
+    persistent: false
+    duration: 1
+    durationClock: { kind: globalRound, start: nextRound }
+  behaviors:
+  - useId: block-living-switch
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: block-living-switch
+- id: mark_shiyinglichang
+  config:
+    persistent: false
+    duration: 5
+    transferOnSwitch: true
+    inheritOnFaint: true
+  behaviors:
+  - useId: shorten-received-status
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: shorten-received-status
+- id: mark_hunluanlichang
+  config:
+    persistent: false
+    duration: 7
+  behaviors:
+  - useId: block-outgoing-status
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: block-outgoing-status
+- id: mark_nianlilingyu
+  config:
+    persistent: true
+    transferOnSwitch: true
+    inheritOnFaint: true
+  behaviors:
+  - useId: speed-when-below-half
+    definitionId:
+      $ref:
+        projectId: southern-soul-beasts-community
+        kind: behavior
+        id: speed-when-below-half

@@ -1,0 +1,83 @@
+- id: mark_ganlie
+  config:
+    duration: 3
+    persistent: false
+    stackable: true
+    stackStrategy: refresh
+    durationClock: { kind: globalRound }
+  tags: [status]
+  effect:
+    - effect_mark_require_non_wind_target
+    - effect_mark_reduce_accuracy_10
+  behaviors:
+    - useId: lose-13-percent-after-action-with-dry-crack
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: lose-13-percent-after-action-with-dry-crack } }
+- id: mark_ability_huntong
+  config:
+    persistent: true
+    keepOnSwitchOut: true
+    destroyable: false
+  tags: [ability]
+  effect:
+    - effect_mark_immune_exceptional
+  behaviors:
+    - useId: heal-25-on-first-action
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: heal-25-on-first-action } }
+- id: mark_emblem_fengtong
+  config:
+    persistent: true
+    keepOnSwitchOut: true
+    destroyable: false
+  tags: [emblem]
+  behaviors:
+    - useId: grant-wind-domain-on-entry
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: grant-wind-domain-on-entry } }
+- id: mark_fengtonglingyu
+  config:
+    persistent: true
+    transferOnSwitch: true
+    inheritOnFaint: true
+  behaviors:
+    - useId: speed-15-percent-below-half
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: speed-15-percent-below-half } }
+- id: mark_niliufeng
+  config:
+    persistent: true
+  behaviors:
+    - useId: reduce-speed-by-quarter
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: reduce-speed-by-quarter } }
+- id: mark_qiangjingfeng
+  config:
+    duration: 3
+    persistent: false
+    stackable: true
+    stackStrategy: refresh
+    mutexGroup: southern-soul-beasts-community-wind-stance
+    transferOnSwitch: true
+    inheritOnFaint: true
+    durationClock: { kind: globalRound, start: nextRound }
+  behaviors:
+    - useId: raise-priority-one
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: raise-priority-one } }
+- id: mark_jufengxiao
+  config:
+    duration: 3
+    persistent: false
+    stackable: true
+    stackStrategy: refresh
+    mutexGroup: southern-soul-beasts-community-wind-stance
+    transferOnSwitch: true
+    inheritOnFaint: true
+    durationClock: { kind: globalRound, start: nextRound }
+  behaviors:
+    - useId: lower-priority-boost-power-65
+      definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: lower-priority-boost-power-65 } }
+- id: mark_tongshi
+  config:
+    duration: 5
+    persistent: false
+    stackable: true
+    stackStrategy: refresh
+    durationClock: { kind: globalRound }
+  effect:
+    - effect_mark_immune_status

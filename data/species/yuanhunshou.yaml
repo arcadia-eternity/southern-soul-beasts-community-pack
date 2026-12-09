@@ -1,0 +1,149 @@
+id: pet_yuanhunshou
+num: 741
+element: Psychic
+baseStats:
+  hp: 180
+  atk: 177
+  def: 171
+  spa: 178
+  spd: 170
+  spe: 159
+heightRange:
+- 109
+- 114
+weightRange:
+- 55
+- 60
+genderRatio:
+- 0
+- 10
+ability:
+- $ref:
+    projectId: southern-soul-beasts-community
+    kind: mark
+    id: mark_ability_shenyuan
+emblem:
+- $ref:
+    projectId: southern-soul-beasts-community
+    kind: mark
+    id: mark_emblem_xinzhi
+learnable_skills:
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_yinianquan
+  level: 1
+  hidden: false
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_yiniandan
+  level: 5
+  hidden: false
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_fuhelichang
+  level: 10
+  hidden: false
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_dianchangli
+  level: 15
+  hidden: false
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_cichangli
+  level: 20
+  hidden: false
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_niuqulichang
+  level: 25
+  hidden: false
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_zhonglichang
+  level: 30
+  hidden: false
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_gaoyachang
+  level: 35
+  hidden: false
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_gaorechang
+  level: 40
+  hidden: false
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_wujinlichang
+  level: 45
+  hidden: false
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_lichangxian
+  level: 50
+  hidden: false
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_shiyinglichang
+  level: 55
+  hidden: false
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_qusuhundun
+  level: 60
+  hidden: false
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_qusutiaoyue
+  level: 60
+  hidden: true
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_xiangweiwenluan
+  level: 60
+  hidden: true
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_zhulizhongchui
+  level: 60
+  hidden: true
+- skill_id:
+    $ref:
+      projectId: southern-soul-beasts-community
+      kind: skill
+      id: skill_yuanshen
+  level: 60
+  hidden: true

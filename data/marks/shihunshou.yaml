@@ -1,0 +1,70 @@
+- id: mark_ability_hunshi
+  config:
+    persistent: true
+    keepOnSwitchOut: true
+    destroyable: false
+  tags:
+    - ability
+  effect:
+    - effect_mark_immune_exceptional
+  behaviors:
+    - useId: infest-on-attack-hit
+      definitionId:
+        $ref:
+          projectId: southern-soul-beasts-community
+          kind: behavior
+          id: infest-on-attack-hit
+- id: mark_emblem_chongshi
+  config:
+    persistent: true
+    keepOnSwitchOut: true
+    destroyable: false
+  tags:
+    - emblem
+  behaviors:
+    - useId: grant-insect-domain-on-entry
+      definitionId:
+        $ref:
+          projectId: southern-soul-beasts-community
+          kind: behavior
+          id: grant-insect-domain-on-entry
+- id: mark_chongshilingyu
+  config:
+    persistent: true
+  behaviors:
+    - useId: domain-drain-and-grant-dragon-morale
+      definitionId:
+        $ref:
+          projectId: southern-soul-beasts-community
+          kind: behavior
+          id: domain-drain-and-grant-dragon-morale
+- id: mark_shifuchong
+  config:
+    persistent: true
+    stackable: true
+    maxStacks: 20
+    stackStrategy: stack
+- id: mark_chongqunbilei
+  config:
+    persistent: false
+    duration: 2
+    durationClock:
+      kind: globalRound
+    stackStrategy: refresh
+  behaviors:
+    - useId: prevent-skill-damage-unless-stage-minimum
+      definitionId:
+        $ref:
+          projectId: southern-soul-beasts-community
+          kind: behavior
+          id: prevent-skill-damage-unless-stage-minimum
+- id: mark_tulongshiqi
+  config:
+    persistent: true
+  behaviors:
+    - useId: damage-against-apocalypse-roar
+      definitionId:
+        $ref:
+          projectId: southern-soul-beasts-community
+          kind: behavior
+          id: damage-against-apocalypse-roar

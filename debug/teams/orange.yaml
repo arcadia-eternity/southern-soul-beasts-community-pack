@@ -1,0 +1,54 @@
+schemaVersion: 1
+id: orange
+name: Orange
+team:
+- name: 蚀魂兽
+  species: southern-soul-beasts-community:pet_shihunshou
+  level: 100
+  nature: Hardy
+  skills:
+  - southern-soul-beasts-community:skill_shifuchong
+  - southern-soul-beasts-community:skill_jichongsha
+  - southern-soul-beasts-community:skill_shixuezheji
+  - southern-soul-beasts-community:skill_chongqunbilei
+  evs:
+    hp: 0
+    atk: 0
+    def: 0
+    spa: 0
+    spd: 0
+    spe: 0
+  ivs:
+    hp: 31
+    atk: 31
+    def: 31
+    spa: 31
+    spd: 31
+    spe: 31
+  ability: southern-soul-beasts-community:mark_ability_hunshi
+  emblem: southern-soul-beasts-community:mark_emblem_chongshi
+- name: 原魂兽
+  species: southern-soul-beasts-community:pet_yuanhunshou
+  level: 100
+  nature: Hardy
+  skills:
+  - southern-soul-beasts-community:skill_niuqulichang
+  - southern-soul-beasts-community:skill_zhonglichang
+  - southern-soul-beasts-community:skill_gaoyachang
+  - southern-soul-beasts-community:skill_qusuhundun
+  evs:
+    hp: 0
+    atk: 0
+    def: 0
+    spa: 0
+    spd: 0
+    spe: 0
+  ivs:
+    hp: 31
+    atk: 31
+    def: 31
+    spa: 31
+    spd: 31
+    spe: 31
+  ability: southern-soul-beasts-community:mark_ability_shenyuan
+  emblem: southern-soul-beasts-community:mark_emblem_xinzhi
