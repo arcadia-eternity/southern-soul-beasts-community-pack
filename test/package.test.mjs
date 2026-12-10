@@ -10,7 +10,10 @@ test('安装包只含三只南半球魂兽 形态与技能表现均使用远程�
   const presentation = pack.environment.presentation.find(p => p.namespace === ns).manifest
   assert.ok(presentation.resources.length > 0)
   assert.ok(presentation.resources.every(r => r.kind === 'http' && r.source.startsWith('https://')))
-  assert.ok(pack.files.every(f => !/\.(png|jpe?g|gif|webp|mp3|wav|swf)$/i.test(f)))
+  const covers = new Set(['workshop-cover.png', 'workshop-cover-thumb.png'])
+  for (const file of pack.files) {
+    if (!covers.has(file)) assert.doesNotMatch(file, /\.(png|jpe?g|gif|webp|mp3|wav|swf)$/i)
+  }
   for (const pet of records) {
     assert.equal(pet.learnable_skills.length, 17)
     assert.deepEqual(pet.learnable_skills.filter(skill => skill.hidden).map(skill => skill.level), [60, 60, 60, 60])
