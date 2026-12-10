@@ -1,7 +1,9 @@
 import {
-  bindings, conditions, contexts, effect, on, ops, targets,
+  conditions, contexts, on, ops, targets,
   EffectTrigger as T, type NativeEffectContext as Frame, type EffectModuleContext, type baseMarkId,
 } from '@arcadia-eternity/content-sdk'
+import { effect } from '@arcadia-eternity/battle/effect-loading'
+import type { CodeEffectModuleContext, NativeEffectTrigger } from '@arcadia-eternity/battle/authoring'
 
 function localMark(content: EffectModuleContext, id: string) {
   const mark = content.marks.get(content.id(id) as baseMarkId)
@@ -162,17 +164,34 @@ export class WindDomainOnEntry {
 
 @effect({ id: 'speed-15-percent-below-half', sourceKind: 'petMark' })
 export class SpeedBelowHalfHp {
-  @on(T.OnMarkCreated)
-  static apply(ctx: Frame<T.OnMarkCreated>) {
-    targets.ownerPet.apply(ops.bindAttribute({
-      key: 'low-hp-speed', attribute: 'spe', operation: 'percent', stacking: 'replace',
-      lifetime: 'sourceMark', missing: 'detach',
-      value: bindings.combine(
-        targets.ownerPet.select(pet => pet.currentHp).first().follow({ key: 'hp' }),
-        targets.ownerPet.first().attribute('maxHp').follow({ key: 'max-hp' }),
-        (hp, max) => hp * 2 < max ? 15 : 0,
-      ),
-    }))(ctx)
+  static create({ id, sdk }: CodeEffectModuleContext) {
+    return sdk.defineNativeBehavior({
+      id: id('speed-15-percent-below-half'),
+      sourceKind: 'petMark',
+      parameters: {},
+      build({ effectId }) {
+        const bindingValue = sdk.bindings.combine(
+          sdk.targets.ownerPet.select(pet => pet.currentHp).first().follow({ key: 'hp' }),
+          sdk.targets.ownerPet.first().attribute('maxHp').follow({ key: 'max-hp' }),
+          (hp, max) => hp * 2 < max ? 15 : 0,
+        )
+        const binding = sdk.ops.bindAttribute({
+          key: 'low-hp-speed',
+          attribute: 'spe',
+          operation: 'percent',
+          stacking: 'replace',
+          lifetime: 'sourceMark',
+          missing: 'detach',
+          value: bindingValue,
+        })
+        return sdk.defineEffect<NativeEffectTrigger>({
+          id: effectId,
+          triggers: [sdk.EffectTrigger.OnMarkCreated, sdk.EffectTrigger.OnOwnerSwitchIn],
+          bindings: { 'low-hp-speed': bindingValue },
+          apply: sdk.targets.ownerPet.apply(binding),
+        })
+      },
+    })
   }
 }
 

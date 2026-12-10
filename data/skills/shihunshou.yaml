@@ -42,6 +42,7 @@
   power: 0
   rage: 10
   accuracy: 100
+  target: opponent
   behaviors:
     - useId: detonate-parasites
       definitionId:

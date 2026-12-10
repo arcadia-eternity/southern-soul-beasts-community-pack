@@ -5,6 +5,7 @@ import { mark, scenario } from './scenario.mjs'
 const yuan = (skills, extra = {}) => ({ species: 'pet_yuanhunshou', skills, ...extra })
 const xiuxiu = { species: 'pet_xiuxiu', skills: ['skill_qili', 'skill_lizhua'] }
 const find = (pet, id) => pet.marks.find(item => item.baseId === id && item.isActive)
+const hasStage = (pet, id, level) => pet.marks.some(item => item.baseId === id && item.isActive && item.level === level)
 
 test('复合力场按场强施加麻痹和重力场，封锁换宠选项', async t => {
   const { a, b, battle, round } = await scenario(t, {
@@ -28,17 +29,17 @@ test('复合力场按场强施加麻痹和重力场，封锁换宠选项', async
 })
 
 test('扭曲力场跟随无伤出招转移，曲速跳跃反转持有者双防并在回合末清场', async t => {
-  const { a, b, round } = await scenario(t, { left: yuan(['niuqulichang', 'qusutiaoyue']) })
+  const { a, b, round } = await scenario(t, { left: yuan(['niuqulichang', 'zhonglichang', 'qusutiaoyue']) })
   a.currentRage = 100
   await round('niuqulichang')
   assert.ok(find(a.activePet, mark('niuqulichang')))
-  await round(undefined, 'qili')
+  await round('zhonglichang')
   assert.ok(find(b.activePet, mark('niuqulichang')))
-  await round('qusutiaoyue', 'lizhua')
+  await round('qusutiaoyue')
   assert.ok(find(a.activePet, 'stat_stage_def_down'))
   assert.ok(find(a.activePet, 'stat_stage_spd_down'))
-  assert.ok(find(b.activePet, 'stat_stage_def_up'))
-  assert.ok(find(b.activePet, 'stat_stage_spd_up'))
+  assert.ok(hasStage(b.activePet, 'stat_stage_def_down', 1))
+  assert.ok(hasStage(b.activePet, 'stat_stage_spd_down', 1))
   assert.equal(find(b.activePet, mark('niuqulichang')), undefined)
   assert.equal(find(a.activePet, mark('niuqulichang')), undefined)
 })
@@ -46,19 +47,24 @@ test('扭曲力场跟随无伤出招转移，曲速跳跃反转持有者双防�
 test('意念拳与意念弹分别吸收对应物防和特防强化', async t => {
   const { a, b, round } = await scenario(t, {
     left: yuan(['yinianquan', 'yiniandan', 'qusutiaoyue']),
-    right: yuan(['niuqulichang', 'yinianquan']),
+    right: yuan(['niuqulichang', 'zhonglichang', 'yinianquan', 'yiniandan']),
   })
   a.currentRage = b.currentRage = 100
   await round(undefined, 'niuqulichang')
+  await round(undefined, 'zhonglichang')
+  assert.ok(find(a.activePet, mark('niuqulichang')))
   await round('qusutiaoyue')
-  assert.ok(find(b.activePet, 'stat_stage_def_up'))
-  assert.ok(find(b.activePet, 'stat_stage_spd_up'))
-  await round('yinianquan')
-  assert.equal(find(b.activePet, 'stat_stage_def_up'), undefined)
-  assert.ok(find(b.activePet, 'stat_stage_spd_up'))
-  await round('yiniandan')
-  assert.equal(find(b.activePet, 'stat_stage_spd_up'), undefined)
+  assert.ok(hasStage(a.activePet, 'stat_stage_def_down', 1))
+  assert.ok(hasStage(a.activePet, 'stat_stage_spd_down', 1))
+  await round(undefined, 'yinianquan')
+  assert.equal(hasStage(a.activePet, 'stat_stage_def_down', 1), false)
+  assert.equal(find(a.activePet, 'stat_stage_def_down'), undefined)
+  assert.equal(find(b.activePet, 'stat_stage_def_down'), undefined)
+  assert.ok(hasStage(a.activePet, 'stat_stage_spd_down', 1))
+  await round(undefined, 'yiniandan')
+  assert.equal(hasStage(a.activePet, 'stat_stage_spd_down', 1), false)
   assert.equal(find(a.activePet, 'stat_stage_spd_down'), undefined)
+  assert.equal(find(b.activePet, 'stat_stage_spd_down'), undefined)
 })
 
 test('适应力场与念力领域换场继承，复合力场随换场解除', async t => {

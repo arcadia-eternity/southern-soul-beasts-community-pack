@@ -107,8 +107,7 @@ export class SpendParasiteForFifty {
     if (!conditions.selfUsesSkill(ctx) || ctx.parent.origin.trigger === 'effect') return
     const infestation = parasites(ctx.parent.target, content)
     if (infestation) {
-      ops.consumeStacks(1)(ctx, [infestation])
-      ops.modifyDamage({ percent: 0, delta: 50 })(ctx, [ctx.parent])
+      ops.payDamageStacks(1, undefined, { percent: 0, delta: 50 })(ctx, [infestation])
     }
   }
 }

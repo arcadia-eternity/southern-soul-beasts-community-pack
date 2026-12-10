@@ -1,8 +1,10 @@
 import {
-  BaseStatLevelMark, conditions, defineEffectState, effect, EffectTrigger as T, on, ops,
+  BaseStatLevelMark, conditions, defineEffectState, EffectTrigger as T, on, ops,
   selectFrom, stageLevel, targets, values, type EffectModuleContext as Content,
   type NativeEffectContext as Frame, type Pet,
 } from '@arcadia-eternity/content-sdk'
+import { effect } from '@arcadia-eternity/battle/effect-loading'
+import type { CodeEffectModuleContext, NativeEffectTrigger } from '@arcadia-eternity/battle/authoring'
 
 const compound = 'mark_fuhelichang'
 const warp = 'mark_niuqulichang'
@@ -50,32 +52,53 @@ export class GrantCompound {
   }
 }
 
-const attackSpeed = defineEffectState({ id: 'southern-soul-beasts-community:compound-attack-speed', type: 'number', default: 0 })
-const speedBinding = ops.bindAttribute({
-  key: 'compound-attack-speed', attribute: 'spe', operation: 'percent',
-  value: values.effectState(attackSpeed).capture({ key: 'percent', scope: 'binding' }),
-  lifetime: 'sourceMark', missing: 'detach',
-})
-
 @effect({ id: 'compound-field-strength', sourceKind: 'petMark' })
 export class CompoundField {
-  @on(T.BeforeSort)
-  static speed(ctx: Frame<T.BeforeSort>) {
-    if (!conditions.ownerUsesSkill(ctx)) return
-    const field = ctx.read(targets.sourceMark.first())
-    ctx.ops.setEffectState(attackSpeed, ctx.parent.category === 'Status' ? 0 : (field?.stack ?? 0))
-    targets.ownerPet.apply(speedBinding)(ctx)
-  }
-
-  @on(T.TurnEnd)
-  static roll(ctx: Frame<T.TurnEnd>) {
-    const field = ctx.read(targets.sourceMark.first())
-    if (!field || !conditions.ownerIsActive(ctx)) return
-    ctx.ops.setEffectState(attackSpeed, 0)
-    targets.ownerPet.apply(speedBinding)(ctx)
-    const delta = ctx.read(values.randomInt(1, 4)) - field.stack
-    if (delta > 0) ops.addStacks(delta)(ctx, [field])
-    if (delta < 0) ops.consumeStacks(-delta)(ctx, [field])
+  static create({ id, sdk }: CodeEffectModuleContext) {
+    return sdk.defineNativeBehavior({
+      id: id('compound-field-strength'),
+      sourceKind: 'petMark',
+      parameters: {},
+      build({ effectId }) {
+        const attackSpeed = sdk.defineEffectState({
+          id: id('compound-attack-speed'),
+          type: 'number',
+          default: 0,
+        })
+        const bindingValue = sdk.values.effectState(attackSpeed).capture({ key: 'percent', scope: 'binding' })
+        const speedBinding = sdk.ops.bindAttribute({
+          key: 'compound-attack-speed',
+          attribute: 'spe',
+          operation: 'percent',
+          value: bindingValue,
+          lifetime: 'sourceMark',
+          missing: 'detach',
+        })
+        return sdk.defineEffect<NativeEffectTrigger>({
+          id: effectId,
+          triggers: [sdk.EffectTrigger.BeforeSort, sdk.EffectTrigger.TurnEnd],
+          bindings: { 'compound-attack-speed': bindingValue },
+          apply(ctx) {
+            const field = ctx.read(sdk.targets.sourceMark.first())
+            if (ctx.trigger === sdk.EffectTrigger.BeforeSort) {
+              if (!sdk.conditions.ownerUsesSkill(ctx)) return
+              ctx.ops.setEffectState(
+                attackSpeed,
+                ctx.parent.category === 'Status' ? 0 : (field?.stack ?? 0),
+              )
+              sdk.targets.ownerPet.apply(speedBinding)(ctx)
+              return
+            }
+            if (!field || !sdk.conditions.ownerIsActive(ctx)) return
+            ctx.ops.setEffectState(attackSpeed, 0)
+            sdk.targets.ownerPet.apply(speedBinding)(ctx)
+            const delta = ctx.read(sdk.values.randomInt(1, 4)) - field.stack
+            if (delta > 0) sdk.ops.addStacks(delta)(ctx, [field])
+            if (delta < 0) sdk.ops.consumeStacks(-delta)(ctx, [field])
+          },
+        })
+      },
+    })
   }
 }
 
@@ -185,7 +208,7 @@ export class BlockLivingSwitch {
   @on(T.OnDetermineSelections)
   static apply(ctx: Frame<T.OnDetermineSelections>) {
     const pet = ctx.read(targets.ownerPet.first())
-    if (pet && pet.currentHp > 0 && ctx.parent.player.activePet === pet)
+    if (pet && pet.currentHp > 0 && ctx.parent.player.activePet?.id === pet.id)
       ctx.ops.disableSelections(choice => choice.type === 'switch-pet')
   }
 }

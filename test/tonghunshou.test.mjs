@@ -68,6 +68,8 @@ test('先手恢复25体力并由强劲强化特攻', async t => {
 test('干裂在持有者成功行动后扣除13%最大体力且降低命中 待机不扣血', async t => {
   const { a, b, round } = await scenario(t, { left: beast(['jufenglongjuan']) })
   const target = b.activePet
+  target.attributeSystem.updateBaseValue('maxHp', 10000)
+  target.currentHp = target.stat.maxHp
   const accuracy = target.stat.accuracy
   a.currentRage = 100
   await round('jufenglongjuan')
@@ -76,7 +78,7 @@ test('干裂在持有者成功行动后扣除13%最大体力且降低命中 待�
   target.currentHp = target.stat.maxHp
   await round()
   assert.equal(target.currentHp, target.stat.maxHp)
-  await round(null,'skill_qili')
+  await round(undefined,'skill_qili')
   assert.equal(target.currentHp, target.stat.maxHp - Math.floor(target.stat.maxHp * 13 / 100))
 })
 

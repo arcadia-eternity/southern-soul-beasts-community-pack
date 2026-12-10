@@ -62,7 +62,7 @@ export async function scenario(t, { left, right = { species: 'pet_xiuxiu', skill
         action = { type: 'use-skill', player: player.id, skill: chosen.id, target: chosen.base.target ?? AttackTargetOpinion.opponent }
       }
       assert.equal(battle.setSelection(action), true, JSON.stringify(action))
-      if (name == null) player.setDisabledSelections([])
+      if (name === undefined || name === null) player.setDisabledSelections([])
     }
     await next
   }
