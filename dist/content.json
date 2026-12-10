@@ -1,0 +1,2141 @@
+{
+  "data": {
+    "species": [
+      {
+        "id": "pet_shihunshou",
+        "num": 740,
+        "element": "Bug",
+        "baseStats": {
+          "hp": 185,
+          "atk": 180,
+          "def": 165,
+          "spa": 175,
+          "spd": 165,
+          "spe": 165
+        },
+        "heightRange": [
+          107,
+          112
+        ],
+        "weightRange": [
+          71,
+          76
+        ],
+        "genderRatio": [
+          0,
+          10
+        ],
+        "ability": [
+          {
+            "$ref": {
+              "projectId": "southern-soul-beasts-community",
+              "kind": "mark",
+              "id": "mark_ability_hunshi"
+            }
+          }
+        ],
+        "emblem": [
+          {
+            "$ref": {
+              "projectId": "southern-soul-beasts-community",
+              "kind": "mark",
+              "id": "mark_emblem_chongshi"
+            }
+          }
+        ],
+        "learnable_skills": [
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_zheji"
+              }
+            },
+            "level": 1,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_chongxi"
+              }
+            },
+            "level": 5,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_chongyu"
+              }
+            },
+            "level": 10,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_shifuchong"
+              }
+            },
+            "level": 15,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_chonghuanshajie"
+              }
+            },
+            "level": 20,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_jichongsha"
+              }
+            },
+            "level": 25,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_xuejichong"
+              }
+            },
+            "level": 30,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_chongjian"
+              }
+            },
+            "level": 35,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_shixuezheji"
+              }
+            },
+            "level": 40,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_chongqunqinshi"
+              }
+            },
+            "level": 45,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_chongjingshu"
+              }
+            },
+            "level": 50,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_juqianchongwan"
+              }
+            },
+            "level": 55,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_shihunchongqun"
+              }
+            },
+            "level": 60,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_tunshifuchong"
+              }
+            },
+            "level": 60,
+            "hidden": true
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_shichongfenlie"
+              }
+            },
+            "level": 60,
+            "hidden": true
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_chongqunbilei"
+              }
+            },
+            "level": 60,
+            "hidden": true
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_shishen"
+              }
+            },
+            "level": 60,
+            "hidden": true
+          }
+        ]
+      },
+      {
+        "id": "pet_tonghunshou",
+        "num": 739,
+        "element": "Wind",
+        "baseStats": {
+          "hp": 190,
+          "atk": 175,
+          "def": 160,
+          "spa": 180,
+          "spd": 160,
+          "spe": 170
+        },
+        "heightRange": [
+          105,
+          110
+        ],
+        "weightRange": [
+          60,
+          65
+        ],
+        "genderRatio": [
+          0,
+          10
+        ],
+        "ability": [
+          {
+            "$ref": {
+              "projectId": "southern-soul-beasts-community",
+              "kind": "mark",
+              "id": "mark_ability_huntong"
+            }
+          }
+        ],
+        "emblem": [
+          {
+            "$ref": {
+              "projectId": "southern-soul-beasts-community",
+              "kind": "mark",
+              "id": "mark_emblem_fengtong"
+            }
+          }
+        ],
+        "learnable_skills": [
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_yizhao"
+              }
+            },
+            "level": 1,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_fengxi"
+              }
+            },
+            "level": 5,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_tafeng"
+              }
+            },
+            "level": 10,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_niliufeng"
+              }
+            },
+            "level": 15,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_shunshiqiangxi"
+              }
+            },
+            "level": 20,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_tongli"
+              }
+            },
+            "level": 25,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_qiangjingfeng"
+              }
+            },
+            "level": 30,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_jufengjuan"
+              }
+            },
+            "level": 35,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_qiangjingxi"
+              }
+            },
+            "level": 40,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_jufengxiao"
+              }
+            },
+            "level": 45,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_qiangjin"
+              }
+            },
+            "level": 50,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_jufengjie"
+              }
+            },
+            "level": 55,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_jufenglongjuan"
+              }
+            },
+            "level": 60,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_kuangfengchao"
+              }
+            },
+            "level": 60,
+            "hidden": true
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_jingfengjuan"
+              }
+            },
+            "level": 60,
+            "hidden": true
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_tongshi"
+              }
+            },
+            "level": 60,
+            "hidden": true
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_tongshen"
+              }
+            },
+            "level": 60,
+            "hidden": true
+          }
+        ]
+      },
+      {
+        "id": "pet_yuanhunshou",
+        "num": 741,
+        "element": "Psychic",
+        "baseStats": {
+          "hp": 180,
+          "atk": 177,
+          "def": 171,
+          "spa": 178,
+          "spd": 170,
+          "spe": 159
+        },
+        "heightRange": [
+          109,
+          114
+        ],
+        "weightRange": [
+          55,
+          60
+        ],
+        "genderRatio": [
+          0,
+          10
+        ],
+        "ability": [
+          {
+            "$ref": {
+              "projectId": "southern-soul-beasts-community",
+              "kind": "mark",
+              "id": "mark_ability_shenyuan"
+            }
+          }
+        ],
+        "emblem": [
+          {
+            "$ref": {
+              "projectId": "southern-soul-beasts-community",
+              "kind": "mark",
+              "id": "mark_emblem_xinzhi"
+            }
+          }
+        ],
+        "learnable_skills": [
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_yinianquan"
+              }
+            },
+            "level": 1,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_yiniandan"
+              }
+            },
+            "level": 5,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_fuhelichang"
+              }
+            },
+            "level": 10,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_dianchangli"
+              }
+            },
+            "level": 15,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_cichangli"
+              }
+            },
+            "level": 20,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_niuqulichang"
+              }
+            },
+            "level": 25,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_zhonglichang"
+              }
+            },
+            "level": 30,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_gaoyachang"
+              }
+            },
+            "level": 35,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_gaorechang"
+              }
+            },
+            "level": 40,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_wujinlichang"
+              }
+            },
+            "level": 45,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_lichangxian"
+              }
+            },
+            "level": 50,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_shiyinglichang"
+              }
+            },
+            "level": 55,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_qusuhundun"
+              }
+            },
+            "level": 60,
+            "hidden": false
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_qusutiaoyue"
+              }
+            },
+            "level": 60,
+            "hidden": true
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_xiangweiwenluan"
+              }
+            },
+            "level": 60,
+            "hidden": true
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_zhulizhongchui"
+              }
+            },
+            "level": 60,
+            "hidden": true
+          },
+          {
+            "skill_id": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "skill",
+                "id": "skill_yuanshen"
+              }
+            },
+            "level": 60,
+            "hidden": true
+          }
+        ]
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill_chonghuanshajie",
+        "element": "Bug",
+        "category": "Status",
+        "power": 0,
+        "rage": 10,
+        "accuracy": 100,
+        "target": "opponent",
+        "behaviors": [
+          {
+            "useId": "detonate-parasites",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "detonate-parasites"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_chongjian",
+        "element": "Bug",
+        "category": "Status",
+        "power": 0,
+        "rage": 10,
+        "accuracy": 100,
+        "target": "self",
+        "effect": [
+          "effect_skill_raise_def_1_stage"
+        ]
+      },
+      {
+        "id": "skill_chongjingshu",
+        "element": "Bug",
+        "category": "Status",
+        "power": 0,
+        "rage": 20,
+        "accuracy": 100,
+        "target": "self",
+        "effect": [
+          "effect_skill_add_mark_mianyibuliang"
+        ]
+      },
+      {
+        "id": "skill_chongqunbilei",
+        "element": "Bug",
+        "category": "Status",
+        "power": 0,
+        "rage": 20,
+        "accuracy": 100,
+        "target": "self",
+        "behaviors": [
+          {
+            "useId": "lower-stages-to-gain-barrier",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "lower-stages-to-gain-barrier"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_chongqunqinshi",
+        "element": "Bug",
+        "category": "Status",
+        "power": 0,
+        "rage": 20,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "infest-up-to-ten-and-lower-defenses",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "infest-up-to-ten-and-lower-defenses"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_chongxi",
+        "element": "Bug",
+        "category": "Special",
+        "power": 65,
+        "rage": 5,
+        "accuracy": 100,
+        "effect": [
+          "effect_skill_reduce_opponent_spa_1_stage_5_percent"
+        ]
+      },
+      {
+        "id": "skill_chongyu",
+        "element": "Bug",
+        "category": "Status",
+        "power": 0,
+        "rage": 10,
+        "accuracy": 100,
+        "target": "self",
+        "effect": [
+          "effect_skill_raise_spd_1_stage"
+        ]
+      },
+      {
+        "id": "skill_cichangli",
+        "element": "Psychic",
+        "category": "Physical",
+        "power": 90,
+        "rage": 20,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "paralyze-by-inverse-strength",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "paralyze-by-inverse-strength"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_dianchangli",
+        "element": "Psychic",
+        "category": "Special",
+        "power": 90,
+        "rage": 20,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "paralyze-by-strength",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "paralyze-by-strength"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_fengxi",
+        "element": "Wind",
+        "category": "Special",
+        "power": 65,
+        "rage": 5,
+        "accuracy": 100,
+        "effect": [
+          "effect_skill_reduce_opponent_spa_1_stage_5_percent"
+        ]
+      },
+      {
+        "id": "skill_fuhelichang",
+        "element": "Psychic",
+        "category": "Status",
+        "power": 0,
+        "rage": 10,
+        "accuracy": 100,
+        "target": "self",
+        "behaviors": [
+          {
+            "useId": "grant-compound-field",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "grant-compound-field"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_gaorechang",
+        "element": "Psychic",
+        "category": "Special",
+        "power": 115,
+        "rage": 30,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "raise-special-stages-by-field",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "raise-special-stages-by-field"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_gaoyachang",
+        "element": "Psychic",
+        "category": "Physical",
+        "power": 115,
+        "rage": 30,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "raise-physical-stages-by-field",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "raise-physical-stages-by-field"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_jichongsha",
+        "element": "Bug",
+        "category": "Physical",
+        "power": 85,
+        "rage": 20,
+        "accuracy": 95,
+        "behaviors": [
+          {
+            "useId": "spend-parasite-for-fifty",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "spend-parasite-for-fifty"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_jingfengjuan",
+        "element": "Wind",
+        "category": "Physical",
+        "power": 100,
+        "rage": 25,
+        "accuracy": 95,
+        "effect": [
+          "effect_skill_opponent_clear_stage"
+        ]
+      },
+      {
+        "id": "skill_jufengjie",
+        "element": "Wind",
+        "category": "Special",
+        "power": 100,
+        "rage": 25,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "sure-hit-if-last",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "sure-hit-if-last"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_jufengjuan",
+        "element": "Wind",
+        "category": "Status",
+        "power": 0,
+        "rage": 15,
+        "accuracy": 100,
+        "target": "self",
+        "behaviors": [
+          {
+            "useId": "grant-hurricane",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "grant-hurricane"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_jufenglongjuan",
+        "element": "Wind",
+        "category": "Climax",
+        "power": 175,
+        "rage": 100,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "inflict-dry-crack",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "inflict-dry-crack"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_jufengxiao",
+        "element": "Wind",
+        "category": "Special",
+        "power": 95,
+        "rage": 20,
+        "accuracy": 95,
+        "behaviors": [
+          {
+            "useId": "heal-quarter-damage-if-last",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "heal-quarter-damage-if-last"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_juqianchongwan",
+        "element": "Bug",
+        "category": "Physical",
+        "power": 100,
+        "rage": 25,
+        "accuracy": 95,
+        "sureHit": true,
+        "behaviors": [
+          {
+            "useId": "damage-floor-at-power",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "damage-floor-at-power"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_kuangfengchao",
+        "element": "Wind",
+        "category": "Special",
+        "power": 100,
+        "rage": 30,
+        "accuracy": 95,
+        "behaviors": [
+          {
+            "useId": "add-speed-quarter-damage-up-to-150",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "add-speed-quarter-damage-up-to-150"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_lichangxian",
+        "element": "Psychic",
+        "category": "Status",
+        "power": 0,
+        "rage": 35,
+        "accuracy": 100,
+        "target": "self",
+        "behaviors": [
+          {
+            "useId": "roll-offenses-by-strength",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "roll-offenses-by-strength"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_niliufeng",
+        "element": "Wind",
+        "category": "Special",
+        "power": 70,
+        "rage": 10,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "inflict-reverse-wind",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "inflict-reverse-wind"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_niuqulichang",
+        "element": "Psychic",
+        "category": "Status",
+        "power": 0,
+        "rage": 15,
+        "accuracy": 100,
+        "target": "self",
+        "behaviors": [
+          {
+            "useId": "grant-warp-field",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "grant-warp-field"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_qiangjin",
+        "element": "Wind",
+        "category": "Physical",
+        "power": 90,
+        "rage": 25,
+        "accuracy": 95,
+        "behaviors": [
+          {
+            "useId": "raise-special-attack-if-first",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "raise-special-attack-if-first"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_qiangjingfeng",
+        "element": "Wind",
+        "category": "Status",
+        "power": 0,
+        "rage": 15,
+        "accuracy": 100,
+        "target": "self",
+        "behaviors": [
+          {
+            "useId": "grant-strong-wind",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "grant-strong-wind"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_qiangjingxi",
+        "element": "Wind",
+        "category": "Special",
+        "power": 90,
+        "rage": 20,
+        "accuracy": 95,
+        "behaviors": [
+          {
+            "useId": "add-75-crit-if-first",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "add-75-crit-if-first"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_qusuhundun",
+        "element": "Psychic",
+        "category": "Climax",
+        "power": 175,
+        "rage": 100,
+        "accuracy": 100,
+        "sureHit": true,
+        "behaviors": [
+          {
+            "useId": "inflict-chaos-field",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "inflict-chaos-field"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_qusutiaoyue",
+        "element": "Psychic",
+        "category": "Status",
+        "power": 0,
+        "rage": 10,
+        "accuracy": 100,
+        "target": "opponent",
+        "behaviors": [
+          {
+            "useId": "lower-defenses-clear-warp-if-first",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "lower-defenses-clear-warp-if-first"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_shichongfenlie",
+        "element": "Bug",
+        "category": "Special",
+        "power": 80,
+        "rage": 20,
+        "accuracy": 95,
+        "behaviors": [
+          {
+            "useId": "double-parasites",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "double-parasites"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_shifuchong",
+        "element": "Bug",
+        "category": "Status",
+        "power": 0,
+        "rage": 15,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "infest-one-to-three",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "infest-one-to-three"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_shihunchongqun",
+        "element": "Bug",
+        "category": "Climax",
+        "power": 175,
+        "rage": 100,
+        "accuracy": 100,
+        "sureHit": true,
+        "effect": [
+          "effect_skill_add_mark_opponent_zhongdu_50_percent"
+        ]
+      },
+      {
+        "id": "skill_shishen",
+        "element": "Bug",
+        "category": "Climax",
+        "power": 200,
+        "rage": 100,
+        "accuracy": 100,
+        "sureHit": true,
+        "behaviors": [
+          {
+            "useId": "min-damage-200",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "min-damage-200"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_shixuezheji",
+        "element": "Bug",
+        "category": "Physical",
+        "power": 90,
+        "rage": 20,
+        "accuracy": 95,
+        "behaviors": [
+          {
+            "useId": "drain-quarter-double-when-last",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "drain-quarter-double-when-last"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_shiyinglichang",
+        "element": "Psychic",
+        "category": "Status",
+        "power": 0,
+        "rage": 15,
+        "accuracy": 100,
+        "target": "self",
+        "behaviors": [
+          {
+            "useId": "grant-adaptive-field",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "grant-adaptive-field"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_shunshiqiangxi",
+        "element": "Wind",
+        "category": "Special",
+        "power": 75,
+        "rage": 15,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "deal-70-to-reverse-wind-target",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "deal-70-to-reverse-wind-target"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_tafeng",
+        "element": "Wind",
+        "category": "Status",
+        "power": 0,
+        "rage": 10,
+        "accuracy": 100,
+        "target": "self",
+        "effect": [
+          "effect_skill_raise_spe_1_stage"
+        ]
+      },
+      {
+        "id": "skill_tongli",
+        "element": "Wind",
+        "category": "Status",
+        "power": 0,
+        "rage": 20,
+        "accuracy": 100,
+        "effect": [
+          "effect_skill_reduce_opponent_def_1_stage",
+          "effect_skill_reduce_opponent_spd_1_stage"
+        ]
+      },
+      {
+        "id": "skill_tongshen",
+        "element": "Wind",
+        "category": "Climax",
+        "power": 200,
+        "rage": 100,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "min-damage-200",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "min-damage-200"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_tongshi",
+        "element": "Wind",
+        "category": "Status",
+        "power": 0,
+        "rage": 20,
+        "accuracy": 100,
+        "target": "self",
+        "behaviors": [
+          {
+            "useId": "grant-status-immunity-five-turns",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "grant-status-immunity-five-turns"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_tunshifuchong",
+        "element": "Bug",
+        "category": "Status",
+        "power": 0,
+        "rage": 30,
+        "accuracy": 100,
+        "target": "self",
+        "effect": [
+          "effect_skill_raise_def_and_spd_1_stage"
+        ],
+        "behaviors": [
+          {
+            "useId": "heal-twelve-percent-capped-eighty-five",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "heal-twelve-percent-capped-eighty-five"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_wujinlichang",
+        "element": "Psychic",
+        "category": "Status",
+        "power": 0,
+        "rage": 25,
+        "accuracy": 100,
+        "target": "self",
+        "behaviors": [
+          {
+            "useId": "grant-compound-field",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "grant-compound-field"
+              }
+            }
+          },
+          {
+            "useId": "grant-warp-field",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "grant-warp-field"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_xiangweiwenluan",
+        "element": "Psychic",
+        "category": "Special",
+        "power": 130,
+        "rage": 40,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "transfer-warp-confuse-paralyzed",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "transfer-warp-confuse-paralyzed"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_xuejichong",
+        "element": "Bug",
+        "category": "Status",
+        "power": 0,
+        "rage": 15,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "pay-eighty-hp-to-infest",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "pay-eighty-hp-to-infest"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_yiniandan",
+        "element": "Psychic",
+        "category": "Special",
+        "power": 65,
+        "rage": 5,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "absorb-special-defense",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "absorb-special-defense"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_yinianquan",
+        "element": "Psychic",
+        "category": "Physical",
+        "power": 65,
+        "rage": 5,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "absorb-defense",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "absorb-defense"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_yizhao",
+        "element": "Normal",
+        "category": "Physical",
+        "power": 50,
+        "rage": 0,
+        "accuracy": 100,
+        "effect": [
+          "effect_skill_reduce_opponent_def_1_stage_5_percent"
+        ]
+      },
+      {
+        "id": "skill_yuanshen",
+        "element": "Psychic",
+        "category": "Climax",
+        "power": 200,
+        "rage": 100,
+        "accuracy": 100,
+        "sureHit": true,
+        "behaviors": [
+          {
+            "useId": "min-damage-200",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "min-damage-200"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_zheji",
+        "element": "Normal",
+        "category": "Physical",
+        "power": 50,
+        "rage": 0,
+        "accuracy": 100,
+        "effect": [
+          "effect_skill_reduce_opponent_atk_1_stage_5_percent"
+        ]
+      },
+      {
+        "id": "skill_zhonglichang",
+        "element": "Psychic",
+        "category": "Status",
+        "power": 0,
+        "rage": 25,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "trap-by-strength",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "trap-by-strength"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "skill_zhulizhongchui",
+        "element": "Psychic",
+        "category": "Physical",
+        "power": 130,
+        "rage": 40,
+        "accuracy": 100,
+        "behaviors": [
+          {
+            "useId": "boost-first-hit-against-resistance",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "boost-first-hit-against-resistance"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "id": "mark_ability_hunshi",
+        "config": {
+          "persistent": true,
+          "keepOnSwitchOut": true,
+          "destroyable": false
+        },
+        "tags": [
+          "ability"
+        ],
+        "effect": [
+          "effect_mark_immune_exceptional"
+        ],
+        "behaviors": [
+          {
+            "useId": "infest-on-attack-hit",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "infest-on-attack-hit"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_ability_huntong",
+        "config": {
+          "persistent": true,
+          "keepOnSwitchOut": true,
+          "destroyable": false
+        },
+        "tags": [
+          "ability"
+        ],
+        "effect": [
+          "effect_mark_immune_exceptional"
+        ],
+        "behaviors": [
+          {
+            "useId": "heal-25-on-first-action",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "heal-25-on-first-action"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_ability_shenyuan",
+        "config": {
+          "persistent": true,
+          "keepOnSwitchOut": true,
+          "destroyable": false
+        },
+        "tags": [
+          "ability"
+        ],
+        "effect": [
+          "effect_mark_immune_exceptional"
+        ],
+        "behaviors": [
+          {
+            "useId": "heal-sixteenth-on-attack",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "heal-sixteenth-on-attack"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_chongqunbilei",
+        "config": {
+          "persistent": false,
+          "duration": 2,
+          "durationClock": {
+            "kind": "globalRound"
+          },
+          "stackStrategy": "refresh"
+        },
+        "behaviors": [
+          {
+            "useId": "prevent-skill-damage-unless-stage-minimum",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "prevent-skill-damage-unless-stage-minimum"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_chongshilingyu",
+        "config": {
+          "persistent": true
+        },
+        "behaviors": [
+          {
+            "useId": "domain-drain-and-grant-dragon-morale",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "domain-drain-and-grant-dragon-morale"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_emblem_chongshi",
+        "config": {
+          "persistent": true,
+          "keepOnSwitchOut": true,
+          "destroyable": false
+        },
+        "tags": [
+          "emblem"
+        ],
+        "behaviors": [
+          {
+            "useId": "grant-insect-domain-on-entry",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "grant-insect-domain-on-entry"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_emblem_fengtong",
+        "config": {
+          "persistent": true,
+          "keepOnSwitchOut": true,
+          "destroyable": false
+        },
+        "tags": [
+          "emblem"
+        ],
+        "behaviors": [
+          {
+            "useId": "grant-wind-domain-on-entry",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "grant-wind-domain-on-entry"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_emblem_xinzhi",
+        "config": {
+          "persistent": true,
+          "keepOnSwitchOut": true,
+          "destroyable": false
+        },
+        "tags": [
+          "emblem"
+        ],
+        "behaviors": [
+          {
+            "useId": "grant-mental-domain-on-entry",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "grant-mental-domain-on-entry"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_fengtonglingyu",
+        "config": {
+          "persistent": true,
+          "transferOnSwitch": true,
+          "inheritOnFaint": true
+        },
+        "behaviors": [
+          {
+            "useId": "speed-15-percent-below-half",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "speed-15-percent-below-half"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_fuhelichang",
+        "config": {
+          "persistent": false,
+          "duration": 10,
+          "stackable": true,
+          "maxStacks": 4,
+          "stackStrategy": "replace"
+        },
+        "behaviors": [
+          {
+            "useId": "compound-field-strength",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "compound-field-strength"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_ganlie",
+        "config": {
+          "duration": 3,
+          "persistent": false,
+          "stackable": true,
+          "stackStrategy": "refresh",
+          "durationClock": {
+            "kind": "globalRound"
+          }
+        },
+        "tags": [
+          "status"
+        ],
+        "effect": [
+          "effect_mark_require_non_wind_target",
+          "effect_mark_reduce_accuracy_10"
+        ],
+        "behaviors": [
+          {
+            "useId": "lose-13-percent-after-action-with-dry-crack",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "lose-13-percent-after-action-with-dry-crack"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_hunluanlichang",
+        "config": {
+          "persistent": false,
+          "duration": 7
+        },
+        "behaviors": [
+          {
+            "useId": "block-outgoing-status",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "block-outgoing-status"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_jufengxiao",
+        "config": {
+          "duration": 3,
+          "persistent": false,
+          "stackable": true,
+          "stackStrategy": "refresh",
+          "mutexGroup": "southern-soul-beasts-community-wind-stance",
+          "transferOnSwitch": true,
+          "inheritOnFaint": true,
+          "durationClock": {
+            "kind": "globalRound",
+            "start": "nextRound"
+          }
+        },
+        "behaviors": [
+          {
+            "useId": "lower-priority-boost-power-65",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "lower-priority-boost-power-65"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_nianlilingyu",
+        "config": {
+          "persistent": true,
+          "transferOnSwitch": true,
+          "inheritOnFaint": true
+        },
+        "behaviors": [
+          {
+            "useId": "speed-when-below-half",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "speed-when-below-half"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_niliufeng",
+        "config": {
+          "persistent": true
+        },
+        "behaviors": [
+          {
+            "useId": "reduce-speed-by-quarter",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "reduce-speed-by-quarter"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_niuqulichang",
+        "config": {
+          "persistent": true
+        },
+        "behaviors": [
+          {
+            "useId": "warped-stage-changes",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "warped-stage-changes"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_qiangjingfeng",
+        "config": {
+          "duration": 3,
+          "persistent": false,
+          "stackable": true,
+          "stackStrategy": "refresh",
+          "mutexGroup": "southern-soul-beasts-community-wind-stance",
+          "transferOnSwitch": true,
+          "inheritOnFaint": true,
+          "durationClock": {
+            "kind": "globalRound",
+            "start": "nextRound"
+          }
+        },
+        "behaviors": [
+          {
+            "useId": "raise-priority-one",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "raise-priority-one"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_shifuchong",
+        "config": {
+          "persistent": true,
+          "stackable": true,
+          "maxStacks": 20,
+          "stackStrategy": "stack"
+        }
+      },
+      {
+        "id": "mark_shiyinglichang",
+        "config": {
+          "persistent": false,
+          "duration": 5,
+          "transferOnSwitch": true,
+          "inheritOnFaint": true
+        },
+        "behaviors": [
+          {
+            "useId": "shorten-received-status",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "shorten-received-status"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_tongshi",
+        "config": {
+          "duration": 5,
+          "persistent": false,
+          "stackable": true,
+          "stackStrategy": "refresh",
+          "durationClock": {
+            "kind": "globalRound"
+          }
+        },
+        "effect": [
+          "effect_mark_immune_status"
+        ]
+      },
+      {
+        "id": "mark_tulongshiqi",
+        "config": {
+          "persistent": true
+        },
+        "behaviors": [
+          {
+            "useId": "damage-against-apocalypse-roar",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "damage-against-apocalypse-roar"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mark_zhonglichang",
+        "config": {
+          "persistent": false,
+          "duration": 1,
+          "durationClock": {
+            "kind": "globalRound",
+            "start": "nextRound"
+          }
+        },
+        "behaviors": [
+          {
+            "useId": "block-living-switch",
+            "definitionId": {
+              "$ref": {
+                "projectId": "southern-soul-beasts-community",
+                "kind": "behavior",
+                "id": "block-living-switch"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "behaviors": []
+  }
+}
