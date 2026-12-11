@@ -1,6 +1,6 @@
 {
   "name": "@arcadia-eternity/southern-soul-beasts-community",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "南半球魂兽社区复刻包",
   "license": "MIT",
   "type": "module",
@@ -16,6 +16,13 @@
     "sdkApi": 6,
     "presentation": "dist/presentation.json",
     "effectArtifact": "dist/arcadia-effects.json"
+  },
+  "arcadiaDisplayName": {
+    "defaultLocale": "zh-CN",
+    "names": {
+      "zh-CN": "南半球魂兽",
+      "en": "Southern Soul Beasts"
+    }
   },
   "dependencies": {
     "@arcadia-eternity/data-pack-base": "^6.2.0"
