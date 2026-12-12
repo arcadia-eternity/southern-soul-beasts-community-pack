@@ -1,6 +1,6 @@
 import {
   conditions, contexts, on, ops, targets,
-  EffectTrigger as T, type NativeEffectContext as Frame, type EffectModuleContext, type baseMarkId,
+  EffectTrigger as T, type NativeEffectContext as Frame, type EffectModuleContext, type baseMarkId, type Value,
 } from '@arcadia-eternity/content-sdk'
 import { effect } from '@arcadia-eternity/battle/effect-loading'
 import type { CodeEffectModuleContext, NativeEffectTrigger } from '@arcadia-eternity/battle/authoring'
@@ -123,13 +123,17 @@ export class DryCrack {
   }
 }
 
+const readSpeed: (key: 'spe', options: { ignoreStageStrategy: 'all' }) => Value<number, 'optional'> =
+  targets.skillActor.first().attribute
+const speedDamage = readSpeed('spe', { ignoreStageStrategy: 'all' }).map(speed => Math.min(150, Math.floor(speed / 4)))
+
 @effect({ id: 'add-speed-quarter-damage-up-to-150', sourceKind: 'skill' })
 export class BonusFromSpeed {
   @on(T.OnBeforeCalculateDamage)
   static damage(ctx: Frame<T.OnBeforeCalculateDamage>) {
     const cast = contexts.nearestSkillUse(ctx)
     if (cast && conditions.selfUsesSkill(ctx) && ctx.parent.origin.trigger !== 'effect')
-      ops.modifyDamage({ percent: 0, delta: Math.min(150, Math.floor(cast.pet.stat.spe / 4)) })(ctx, [ctx.parent])
+      ops.modifyDamage({ percent: 0, delta: speedDamage })(ctx, [ctx.parent])
   }
 }
 

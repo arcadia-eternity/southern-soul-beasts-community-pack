@@ -36,6 +36,22 @@ test('逆流风降低实际速度 双防弱化和踏风在技能命中时结算'
   assert.equal(active(a.activePet, 'stat_stage_spe_up')?.stack, 1)
 })
 
+test('狂风潮保留风瞳领域的速度加成，忽略踏风的速度等级', async t => {
+  const { a, b, round, events } = await scenario(t, { left: beast(['tafeng', 'kuangfengchao']) })
+  const owner = a.activePet
+  a.currentRage = 100
+  owner.attributeSystem.updateBaseValue('spe', 320)
+  owner.currentHp = 100
+  const speed = owner.stat.spe
+  assert.ok(speed > 320)
+  await round('tafeng')
+  assert.ok(owner.stat.spe > speed)
+  owner.skills.find(move => move.baseId.endsWith('skill_kuangfengchao')).sureHit = true
+  await round('kuangfengchao')
+  const hit = events.find(event => event.type === 'DAMAGE' && event.data.target === b.activePet.id)
+  assert.ok(hit.data.result.trace.some(step => step.kind === 'modifier' && step.after - step.before === Math.floor(speed / 4)))
+})
+
 test('两种风势互斥 负先制使飓风啸按伤害回复 四分之一只结算一次', async t => {
   const { a, b, round } = await scenario(t, { left: beast(['qiangjingfeng', 'jufengjuan', 'jufengxiao']) })
   const owner = a.activePet
