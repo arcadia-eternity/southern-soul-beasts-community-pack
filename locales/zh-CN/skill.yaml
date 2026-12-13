@@ -75,7 +75,7 @@ skill_jufengjuan:
   description: 使自身获得<mark>southern-soul-beasts-community:mark_jufengxiao</mark>
 skill_qiangjingxi:
   name: 强劲袭
-  description: 先出手时<crit>暴击率增加75%</crit>
+  description: 先出手时暴击率增加75%
 skill_jufengxiao:
   name: 飓风啸
   description: 后出手时<heal>恢复造成伤害25%的体力</heal>
