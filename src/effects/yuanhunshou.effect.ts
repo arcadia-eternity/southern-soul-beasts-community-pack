@@ -1,7 +1,18 @@
 import {
-  BaseStatLevelMark, conditions, defineEffectState, EffectTrigger as T, on, ops,
-  selectFrom, stageLevel, targets, values, type EffectModuleContext as Content,
-  type NativeEffectContext as Frame, type Pet,
+  defineCodeEffect,
+  numberParam,
+  BaseStatLevelMark,
+  conditions,
+  defineEffectState,
+  EffectTrigger as T,
+  ops,
+  selectFrom,
+  stageLevel,
+  targets,
+  values,
+  type EffectModuleContext as Content,
+  type NativeEffectContext as Frame,
+  type Pet,
 } from '@arcadia-eternity/content-sdk'
 import { effect } from '@arcadia-eternity/battle/effect-loading'
 import type { CodeEffectModuleContext, NativeEffectTrigger } from '@arcadia-eternity/battle/authoring'
@@ -33,22 +44,44 @@ function absorb(ctx: Frame<T.BeforeHit>, stat: 'def' | 'spd') {
 
 @effect({ id: 'absorb-defense', sourceKind: 'skill' })
 export class AbsorbDefense {
-  @on(T.BeforeHit)
-  static apply(ctx: Frame<T.BeforeHit>) { absorb(ctx, 'def') }
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('absorb-defense'),
+      sourceKind: 'skill',
+      triggers: [T.BeforeHit],
+      operations: ['transferStatStages'],
+      apply(ctx) {
+        absorb(ctx, 'def')
+      },
+    })
+  }
 }
 
 @effect({ id: 'absorb-special-defense', sourceKind: 'skill' })
 export class AbsorbSpecialDefense {
-  @on(T.BeforeHit)
-  static apply(ctx: Frame<T.BeforeHit>) { absorb(ctx, 'spd') }
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('absorb-special-defense'),
+      sourceKind: 'skill',
+      triggers: [T.BeforeHit],
+      operations: ['transferStatStages'],
+      apply(ctx) {
+        absorb(ctx, 'spd')
+      },
+    })
+  }
 }
 
 @effect({ id: 'grant-compound-field', sourceKind: 'skill' })
 export class GrantCompound {
-  @on(T.OnHit)
-  static apply(ctx: Frame<T.OnHit>, content: Content) {
-    if (conditions.selfUsesSkill(ctx))
-      ops.addMark(mark(content, compound), { stack: values.randomInt(1, 4) })(ctx, [ctx.parent.pet])
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('grant-compound-field'),
+      sourceKind: 'skill',
+      triggers: [T.OnHit],
+      when: conditions.selfUsesSkill,
+      apply: targets.ownerPet.apply(ops.addMark(mark(content, compound), { stack: values.randomInt(1, 4) })),
+    })
   }
 }
 
@@ -76,16 +109,22 @@ export class CompoundField {
         })
         return sdk.defineEffect<NativeEffectTrigger>({
           id: effectId,
+          operations: [
+            { operation: 'bindAttribute', target: 'self' },
+            { operation: 'addStacks', target: 'self' },
+            { operation: 'consumeStacks', target: 'self' },
+          ],
+          markRelations: [
+            { operation: 'modify', target: 'self', markId: id(compound) },
+            { operation: 'consume', target: 'self', markId: id(compound) },
+          ],
           triggers: [sdk.EffectTrigger.BeforeSort, sdk.EffectTrigger.TurnEnd],
           bindings: { 'compound-attack-speed': bindingValue },
           apply(ctx) {
             const field = ctx.read(sdk.targets.sourceMark.first())
             if (ctx.trigger === sdk.EffectTrigger.BeforeSort) {
               if (!sdk.conditions.ownerUsesSkill(ctx)) return
-              ctx.ops.setEffectState(
-                attackSpeed,
-                ctx.parent.category === 'Status' ? 0 : (field?.stack ?? 0),
-              )
+              ctx.ops.setEffectState(attackSpeed, ctx.parent.category === 'Status' ? 0 : (field?.stack ?? 0))
               sdk.targets.ownerPet.apply(speedBinding)(ctx)
               return
             }
@@ -112,27 +151,62 @@ function paralyze(ctx: Frame<T.OnHit>, content: Content, inverse: boolean) {
 
 @effect({ id: 'paralyze-by-strength', sourceKind: 'skill' })
 export class ParalyzeByStrength {
-  @on(T.OnHit)
-  static apply(ctx: Frame<T.OnHit>, content: Content) { paralyze(ctx, content, false) }
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('paralyze-by-strength'),
+      sourceKind: 'skill',
+      triggers: [T.OnHit],
+      operations: [{ operation: 'addMark', target: 'skillTarget' }],
+      markRelations: [
+        { operation: 'check', target: 'self', markId: content.id('mark_fuhelichang') },
+        { operation: 'add', target: 'skillTarget', markId: 'mark_mabi' },
+      ],
+      apply(ctx) {
+        paralyze(ctx, content, false)
+      },
+    })
+  }
 }
 
 @effect({ id: 'paralyze-by-inverse-strength', sourceKind: 'skill' })
 export class ParalyzeByInverseStrength {
-  @on(T.OnHit)
-  static apply(ctx: Frame<T.OnHit>, content: Content) { paralyze(ctx, content, true) }
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('paralyze-by-inverse-strength'),
+      sourceKind: 'skill',
+      triggers: [T.OnHit],
+      operations: [{ operation: 'addMark', target: 'skillTarget' }],
+      markRelations: [
+        { operation: 'check', target: 'self', markId: content.id('mark_fuhelichang') },
+        { operation: 'add', target: 'skillTarget', markId: 'mark_mabi' },
+      ],
+      apply(ctx) {
+        paralyze(ctx, content, true)
+      },
+    })
+  }
 }
 
 @effect({ id: 'grant-warp-field', sourceKind: 'skill' })
 export class GrantWarp {
-  @on(T.OnHit)
-  static apply(ctx: Frame<T.OnHit>, content: Content) {
-    if (conditions.selfUsesSkill(ctx)) ops.addMark(mark(content, warp))(ctx, [ctx.parent.pet])
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('grant-warp-field'),
+      sourceKind: 'skill',
+      triggers: [T.OnHit],
+      when: conditions.selfUsesSkill,
+      apply: targets.ownerPet.apply(ops.addMark(mark(content, warp))),
+    })
   }
 }
 
 // Remember whether this field was present at the start of the cast. A newly cast
 // field must not transfer immediately merely because its own skill dealt no damage.
-const triggeredDrops = defineEffectState({ id: 'southern-soul-beasts-community:warp-rolled-drops', type: 'string', default: '' })
+const triggeredDrops = defineEffectState({
+  id: 'southern-soul-beasts-community:warp-rolled-drops',
+  type: 'string',
+  default: '',
+})
 
 // The base package names its unconditional, one-stat chance effects by their
 // actual behavior. Conditional drops must retain their own eligibility checks.
@@ -156,12 +230,36 @@ const warpCast = defineEffectState({ id: 'southern-soul-beasts-community:warp-ca
 
 @effect({ id: 'warped-stage-changes', sourceKind: 'petMark', priority: -50 })
 export class WarpedField {
-  @on(T.AfterUseSkillCheck)
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('warped-stage-changes'),
+      sourceKind: 'petMark',
+      priority: -50,
+      triggers: [T.AfterUseSkillCheck, T.OnBeforeAddMark, T.BeforeHit, T.OnHit, T.OnDamage, T.SkillUseEnd],
+      markRelations: [
+        { operation: 'transfer', from: 'self', target: 'opponent', markId: content.id(warp) },
+        { operation: 'remove', target: 'self', markId: content.id(warp) },
+      ],
+      operations: [
+        'setStatLevelMarkLevel',
+        { operation: 'removeMark', target: 'self' },
+        { operation: 'transferMarks', target: 'opponent' },
+      ],
+      apply(ctx) {
+        if (ctx.trigger === T.AfterUseSkillCheck) return WarpedField.begin(ctx)
+        if (ctx.trigger === T.OnBeforeAddMark) return WarpedField.invert(ctx)
+        if (ctx.trigger === T.BeforeHit) return WarpedField.guaranteeBeforeDamage(ctx)
+        if (ctx.trigger === T.OnHit) return WarpedField.guaranteeAfterDamage(ctx)
+        if (ctx.trigger === T.OnDamage) return WarpedField.break(ctx)
+        if (ctx.trigger === T.SkillUseEnd) return WarpedField.pass(ctx)
+      },
+    })
+  }
+
   static begin(ctx: Frame<T.AfterUseSkillCheck>) {
     if (conditions.ownerIsActive(ctx)) ctx.ops.setEffectState(warpCast, ctx.parent.skill.id)
   }
 
-  @on(T.OnBeforeAddMark)
   static invert(ctx: Frame<T.OnBeforeAddMark>) {
     const base = ctx.parent.baseMark
     if (!conditions.ownerReceivesMark(ctx) || !(base instanceof BaseStatLevelMark)) return
@@ -171,19 +269,19 @@ export class WarpedField {
     ops.setStatLevelMarkLevel(stageLevel(-base.initialLevel))(ctx, [ctx.parent])
   }
 
-  @on(T.BeforeHit)
-  static guaranteeBeforeDamage(ctx: Frame<T.BeforeHit>) { guaranteeMissedDrops(ctx) }
+  static guaranteeBeforeDamage(ctx: Frame<T.BeforeHit>) {
+    guaranteeMissedDrops(ctx)
+  }
 
-  @on(T.OnHit)
-  static guaranteeAfterDamage(ctx: Frame<T.OnHit>) { guaranteeMissedDrops(ctx) }
+  static guaranteeAfterDamage(ctx: Frame<T.OnHit>) {
+    guaranteeMissedDrops(ctx)
+  }
 
-  @on(T.OnDamage)
   static break(ctx: Frame<T.OnDamage>) {
     if (conditions.selfBeDamaged(ctx) && ctx.parent.origin.trigger !== 'effect' && ctx.parent.effectiveness > 1)
       targets.sourceMark.apply(ops.removeMark())(ctx)
   }
 
-  @on(T.SkillUseEnd)
   static pass(ctx: Frame<T.SkillUseEnd>) {
     if (ctx.getEffectState(warpCast) !== ctx.parent.skill.id || !conditions.ownerIsActive(ctx)) return
     ctx.ops.setEffectState(warpCast, '')
@@ -194,22 +292,41 @@ export class WarpedField {
 
 @effect({ id: 'trap-by-strength', sourceKind: 'skill' })
 export class TrapByStrength {
-  @on(T.OnHit)
-  static apply(ctx: Frame<T.OnHit>, content: Content) {
-    const target = ctx.parent.actualTarget
-    if (!conditions.selfUsesSkill(ctx) || !target) return
-    const duration = strength(ctx.parent.pet, content) * (activeMark(target, content.id(warp)) ? 2 : 1)
-    if (duration) ops.addMark(mark(content, 'mark_zhonglichang'), { duration })(ctx, [target])
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('trap-by-strength'),
+      sourceKind: 'skill',
+      triggers: [T.OnHit],
+      operations: [{ operation: 'addMark', target: 'skillTarget' }],
+      markRelations: [
+        { operation: 'check', target: 'self', markId: content.id('mark_fuhelichang') },
+        { operation: 'check', target: 'skillTarget', markId: content.id('mark_niuqulichang') },
+        { operation: 'add', target: 'skillTarget', markId: content.id('mark_zhonglichang') },
+      ],
+      apply(ctx) {
+        const target = ctx.parent.actualTarget
+        if (!conditions.selfUsesSkill(ctx) || !target) return
+        const duration = strength(ctx.parent.pet, content) * (activeMark(target, content.id(warp)) ? 2 : 1)
+        if (duration) ops.addMark(mark(content, 'mark_zhonglichang'), { duration })(ctx, [target])
+      },
+    })
   }
 }
 
 @effect({ id: 'block-living-switch', sourceKind: 'petMark' })
 export class BlockLivingSwitch {
-  @on(T.OnDetermineSelections)
-  static apply(ctx: Frame<T.OnDetermineSelections>) {
-    const pet = ctx.read(targets.ownerPet.first())
-    if (pet && pet.currentHp > 0 && ctx.parent.player.activePet?.id === pet.id)
-      ctx.ops.disableSelections(choice => choice.type === 'switch-pet')
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('block-living-switch'),
+      sourceKind: 'petMark',
+      triggers: [T.OnDetermineSelections],
+      operations: ['disableSelections'],
+      apply(ctx) {
+        const pet = ctx.read(targets.ownerPet.first())
+        if (pet && pet.currentHp > 0 && ctx.parent.player.activePet?.id === pet.id)
+          ctx.ops.disableSelections(choice => choice.type === 'switch-pet')
+      },
+    })
   }
 }
 
@@ -222,71 +339,183 @@ function raiseOnField(ctx: Frame<T.BeforeHit>, content: Content, paralyzed: 'atk
 
 @effect({ id: 'raise-physical-stages-by-field', sourceKind: 'skill' })
 export class RaisePhysical {
-  @on(T.BeforeHit)
-  static apply(ctx: Frame<T.BeforeHit>, content: Content) { raiseOnField(ctx, content, 'atk', 'def') }
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('raise-physical-stages-by-field'),
+      sourceKind: 'skill',
+      triggers: [T.BeforeHit],
+      operations: [
+        { operation: 'changeStatStage', target: 'self', stat: 'atk', direction: 'up' },
+        { operation: 'changeStatStage', target: 'self', stat: 'def', direction: 'up' },
+      ],
+      markRelations: [
+        { operation: 'check', target: 'skillTarget', markId: 'mark_mabi' },
+        { operation: 'check', target: 'skillTarget', markId: content.id('mark_niuqulichang') },
+      ],
+      apply(ctx) {
+        raiseOnField(ctx, content, 'atk', 'def')
+      },
+    })
+  }
 }
 
 @effect({ id: 'raise-special-stages-by-field', sourceKind: 'skill' })
 export class RaiseSpecial {
-  @on(T.BeforeHit)
-  static apply(ctx: Frame<T.BeforeHit>, content: Content) { raiseOnField(ctx, content, 'spd', 'spa') }
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('raise-special-stages-by-field'),
+      sourceKind: 'skill',
+      triggers: [T.BeforeHit],
+      operations: [
+        { operation: 'changeStatStage', target: 'self', stat: 'spd', direction: 'up' },
+        { operation: 'changeStatStage', target: 'self', stat: 'spa', direction: 'up' },
+      ],
+      markRelations: [
+        { operation: 'check', target: 'skillTarget', markId: 'mark_mabi' },
+        { operation: 'check', target: 'skillTarget', markId: content.id('mark_niuqulichang') },
+      ],
+      apply(ctx) {
+        raiseOnField(ctx, content, 'spd', 'spa')
+      },
+    })
+  }
 }
 
 @effect({ id: 'roll-offenses-by-strength', sourceKind: 'skill' })
 export class RollOffenses {
-  @on(T.BeforeHit)
-  static apply(ctx: Frame<T.BeforeHit>, content: Content) {
-    if (!conditions.selfUsesSkill(ctx)) return
-    const rolls = 1 + strength(ctx.parent.pet, content)
-    for (let i = 0; i < rolls; i++) {
-      if (conditions.chance(60)(ctx)) ops.changeStatStage('atk', 1)(ctx, [ctx.parent.pet])
-      if (conditions.chance(60)(ctx)) ops.changeStatStage('spa', 1)(ctx, [ctx.parent.pet])
-    }
+  static create(content: Content) {
+    const attackChance = numberParam({ default: 60, role: 'triggerChance', tags: ['skill_effect_probability'] })
+    const specialChance = numberParam({ default: 60, role: 'triggerChance', tags: ['skill_effect_probability'] })
+    return defineCodeEffect({
+      id: content.id('roll-offenses-by-strength'),
+      sourceKind: 'skill',
+      parameters: { attackChance, specialChance },
+      triggers: [T.BeforeHit],
+      operations: [
+        {
+          operation: 'changeStatStage',
+          target: 'self',
+          stat: 'atk',
+          direction: 'up',
+          parameters: { triggerChance: attackChance },
+        },
+        {
+          operation: 'changeStatStage',
+          target: 'self',
+          stat: 'spa',
+          direction: 'up',
+          parameters: { triggerChance: specialChance },
+        },
+      ],
+      markRelations: [{ operation: 'check', target: 'self', markId: content.id('mark_fuhelichang') }],
+      apply(ctx) {
+        if (!conditions.selfUsesSkill(ctx)) return
+        const rolls = 1 + strength(ctx.parent.pet, content)
+        for (let i = 0; i < rolls; i++) {
+          if (conditions.chance(attackChance)(ctx)) ops.changeStatStage('atk', 1)(ctx, [ctx.parent.pet])
+          if (conditions.chance(specialChance)(ctx)) ops.changeStatStage('spa', 1)(ctx, [ctx.parent.pet])
+        }
+      },
+    })
   }
 }
 
 @effect({ id: 'grant-adaptive-field', sourceKind: 'skill' })
 export class GrantAdaptive {
-  @on(T.OnHit)
-  static apply(ctx: Frame<T.OnHit>, content: Content) {
-    if (conditions.selfUsesSkill(ctx)) ops.addMark(mark(content, 'mark_shiyinglichang'))(ctx, [ctx.parent.pet])
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('grant-adaptive-field'),
+      sourceKind: 'skill',
+      triggers: [T.OnHit],
+      when: conditions.selfUsesSkill,
+      apply: targets.ownerPet.apply(ops.addMark(mark(content, 'mark_shiyinglichang'))),
+    })
   }
 }
 
 @effect({ id: 'shorten-received-status', sourceKind: 'petMark' })
 export class ShortenReceivedStatus {
-  @on(T.OnBeforeAddMark)
-  static apply(ctx: Frame<T.OnBeforeAddMark>) {
-    if (!conditions.ownerReceivesMark(ctx) || !ctx.parent.baseMark.tags.includes('exceptional')) return
-    if (ctx.parent.duration === 1) ops.disableContext()(ctx, [ctx.parent])
-    if (ctx.parent.duration > 1) ops.setMarkDuration(ctx.parent.duration - 1)(ctx, [ctx.parent])
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('shorten-received-status'),
+      sourceKind: 'petMark',
+      triggers: [T.OnBeforeAddMark],
+      operations: ['disableContext', 'setMarkDuration'],
+      markRelations: [{ operation: 'modify', target: 'self', mark: { tag: 'exceptional' } }],
+      apply(ctx) {
+        if (!conditions.ownerReceivesMark(ctx) || !ctx.parent.baseMark.tags.includes('exceptional')) return
+        if (ctx.parent.duration === 1) ops.disableContext()(ctx, [ctx.parent])
+        if (ctx.parent.duration > 1) ops.setMarkDuration(ctx.parent.duration - 1)(ctx, [ctx.parent])
+      },
+    })
   }
 }
 
 @effect({ id: 'inflict-chaos-field', sourceKind: 'skill' })
 export class InflictChaos {
-  @on(T.OnHit)
-  static apply(ctx: Frame<T.OnHit>, content: Content) {
-    if (conditions.selfUsesSkill(ctx) && ctx.parent.actualTarget)
-      ops.addMark(mark(content, 'mark_hunluanlichang'))(ctx, [ctx.parent.actualTarget])
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('inflict-chaos-field'),
+      sourceKind: 'skill',
+      triggers: [T.OnHit],
+      when: conditions.selfUsesSkill,
+      apply: targets.skillTarget.apply(ops.addMark(mark(content, 'mark_hunluanlichang'))),
+    })
   }
 }
 
 @effect({ id: 'block-outgoing-status', sourceKind: 'petMark' })
 export class BlockOutgoingStatus {
-  @on(T.OnBeforeAddMark)
-  static apply(ctx: Frame<T.OnBeforeAddMark>) {
-    const opponent = ctx.read(targets.opponentPlayer.first())
-    if (conditions.ownerAddsMark(ctx) && ctx.parent.baseMark.tags.includes('exceptional') &&
-        opponent?.team.some(pet => pet === ctx.parent.target))
-      ops.disableContext()(ctx, [ctx.parent])
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('block-outgoing-status'),
+      sourceKind: 'petMark',
+      triggers: [T.OnBeforeAddMark],
+      operations: ['disableContext'],
+      apply(ctx) {
+        const opponent = ctx.read(targets.opponentPlayer.first())
+        if (
+          conditions.ownerAddsMark(ctx) &&
+          ctx.parent.baseMark.tags.includes('exceptional') &&
+          opponent?.team.some(pet => pet === ctx.parent.target)
+        )
+          ops.disableContext()(ctx, [ctx.parent])
+      },
+    })
   }
 }
 
-const clearWarpTurn = defineEffectState({ id: 'southern-soul-beasts-community:clear-warp-turn', type: 'number', default: -1 })
+const clearWarpTurn = defineEffectState({
+  id: 'southern-soul-beasts-community:clear-warp-turn',
+  type: 'number',
+  default: -1,
+})
 @effect({ id: 'lower-defenses-clear-warp-if-first', sourceKind: 'skill' })
 export class LowerDefenses {
-  @on(T.BeforeHit)
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('lower-defenses-clear-warp-if-first'),
+      sourceKind: 'skill',
+      triggers: [T.BeforeHit, T.TurnEnd],
+      operations: [
+        { operation: 'changeStatStage', target: 'self', stat: 'def', direction: 'down' },
+        { operation: 'changeStatStage', target: 'self', stat: 'spd', direction: 'down' },
+        { operation: 'changeStatStage', target: 'skillTarget', stat: 'def', direction: 'down' },
+        { operation: 'changeStatStage', target: 'skillTarget', stat: 'spd', direction: 'down' },
+        { operation: 'removeMark', target: 'self' },
+        { operation: 'removeMark', target: 'opponent' },
+      ],
+      markRelations: [
+        { operation: 'remove', target: 'self', markId: content.id('mark_niuqulichang') },
+        { operation: 'remove', target: 'opponent', markId: content.id('mark_niuqulichang') },
+      ],
+      apply(ctx) {
+        if (ctx.trigger === T.BeforeHit) return LowerDefenses.lower(ctx)
+        if (ctx.trigger === T.TurnEnd) return LowerDefenses.clear(ctx, content)
+      },
+    })
+  }
+
   static lower(ctx: Frame<T.BeforeHit>) {
     if (!conditions.selfUsesSkill(ctx) || !ctx.parent.actualTarget) return
     const both = [ctx.parent.pet, ctx.parent.actualTarget]
@@ -295,7 +524,6 @@ export class LowerDefenses {
     if (conditions.firstSkillThisTurn(ctx)) ctx.ops.setEffectState(clearWarpTurn, ctx.parent.battle.currentTurn)
   }
 
-  @on(T.TurnEnd)
   static clear(ctx: Frame<T.TurnEnd>, content: Content) {
     if (ctx.getEffectState(clearWarpTurn) !== ctx.parent.battle.currentTurn) return
     const fields = [ctx.read(targets.ownerPet.first()), ctx.read(targets.opponentActive.first())]
@@ -308,32 +536,69 @@ export class LowerDefenses {
 
 @effect({ id: 'transfer-warp-confuse-paralyzed', sourceKind: 'skill' })
 export class TransferWarpAndConfuse {
-  @on(T.OnHit)
-  static apply(ctx: Frame<T.OnHit>, content: Content) {
-    const target = ctx.parent.actualTarget
-    if (!conditions.selfUsesSkill(ctx) || !target) return
-    const field = activeMark(ctx.parent.pet, content.id(warp))
-    if (field) ops.transferMarks(selectFrom([field]).all())(ctx, [target])
-    if (activeMark(target, 'mark_mabi')) ops.addMark(mark(content, 'mark_hunluan', false))(ctx, [target])
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('transfer-warp-confuse-paralyzed'),
+      sourceKind: 'skill',
+      triggers: [T.OnHit],
+      operations: [
+        { operation: 'transferMarks', target: 'skillTarget' },
+        { operation: 'addMark', target: 'skillTarget' },
+      ],
+      markRelations: [
+        { operation: 'check', target: 'skillTarget', markId: 'mark_mabi' },
+        { operation: 'add', target: 'skillTarget', markId: 'mark_hunluan' },
+        { operation: 'transfer', from: 'self', target: 'skillTarget', markId: content.id(warp) },
+      ],
+      apply(ctx) {
+        const target = ctx.parent.actualTarget
+        if (!conditions.selfUsesSkill(ctx) || !target) return
+        const field = activeMark(ctx.parent.pet, content.id(warp))
+        if (field) ops.transferMarks(selectFrom([field]).all())(ctx, [target])
+        if (activeMark(target, 'mark_mabi')) ops.addMark(mark(content, 'mark_hunluan', false))(ctx, [target])
+      },
+    })
   }
 }
 
 @effect({ id: 'boost-first-hit-against-resistance', sourceKind: 'skill' })
 export class BoostFirstHit {
-  @on(T.BeforeHit)
-  static apply(ctx: Frame<T.BeforeHit>, content: Content) {
-    const target = ctx.parent.actualTarget
-    if (conditions.selfUsesSkill(ctx) && conditions.firstSkillThisTurn(ctx) && target && resisted.includes(target.element))
-      ops.amplifyPower(1 + strength(ctx.parent.pet, content) * 0.8)(ctx, [ctx.parent])
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('boost-first-hit-against-resistance'),
+      sourceKind: 'skill',
+      triggers: [T.BeforeHit],
+      operations: ['amplifyPower'],
+      markRelations: [{ operation: 'check', target: 'self', markId: content.id('mark_fuhelichang') }],
+      apply(ctx) {
+        const target = ctx.parent.actualTarget
+        if (
+          conditions.selfUsesSkill(ctx) &&
+          conditions.firstSkillThisTurn(ctx) &&
+          target &&
+          resisted.includes(target.element)
+        )
+          ops.amplifyPower(1 + strength(ctx.parent.pet, content) * 0.8)(ctx, [ctx.parent])
+      },
+    })
   }
 }
 
 @effect({ id: 'heal-sixteenth-on-attack', sourceKind: 'petMark' })
 export class HealOnAttack {
-  @on(T.AfterUseSkillCheck)
-  static apply(ctx: Frame<T.AfterUseSkillCheck>) {
-    if (conditions.ownerUsesSkill(ctx) && ctx.parent.category !== 'Status' && conditions.chance(15)(ctx))
-      ops.heal(Math.min(50, Math.floor(ctx.parent.pet.stat.maxHp / 16)))(ctx, [ctx.parent.pet])
+  static create(content: Content) {
+    const chance = numberParam({ default: 15, role: 'triggerChance' })
+    return defineCodeEffect({
+      id: content.id('heal-sixteenth-on-attack'),
+      sourceKind: 'petMark',
+      triggers: [T.AfterUseSkillCheck],
+      parameters: { chance },
+      operations: [{ operation: 'heal', target: 'self' }],
+      apply(ctx) {
+        if (conditions.ownerUsesSkill(ctx) && ctx.parent.category !== 'Status' && conditions.chance(chance)(ctx))
+          ops.heal(Math.min(50, Math.floor(ctx.parent.pet.stat.maxHp / 16)))(ctx, [ctx.parent.pet])
+      },
+    })
   }
 }
 
@@ -345,18 +610,51 @@ function mentalDomain(ctx: Frame<T.OnBattleStart> | Frame<T.OnOwnerSwitchIn>, co
 
 @effect({ id: 'grant-mental-domain-on-entry', sourceKind: 'petMark' })
 export class MentalDomainOnEntry {
-  @on(T.OnBattleStart)
-  static start(ctx: Frame<T.OnBattleStart>, content: Content) { mentalDomain(ctx, content) }
-  @on(T.OnOwnerSwitchIn)
-  static enter(ctx: Frame<T.OnOwnerSwitchIn>, content: Content) { mentalDomain(ctx, content) }
+  static create(content: Content) {
+    return defineCodeEffect({
+      id: content.id('grant-mental-domain-on-entry'),
+      sourceKind: 'petMark',
+      triggers: [T.OnBattleStart, T.OnOwnerSwitchIn],
+      operations: [{ operation: 'addMark', target: 'self' }],
+      markRelations: [
+        { operation: 'add', target: 'self', markId: content.id('mark_nianlilingyu') },
+        { operation: 'check', target: 'self', markId: content.id('mark_nianlilingyu') },
+      ],
+      apply(ctx) {
+        if (ctx.trigger === T.OnBattleStart) return MentalDomainOnEntry.start(ctx, content)
+        if (ctx.trigger === T.OnOwnerSwitchIn) return MentalDomainOnEntry.enter(ctx, content)
+      },
+    })
+  }
+
+  static start(ctx: Frame<T.OnBattleStart>, content: Content) {
+    mentalDomain(ctx, content)
+  }
+  static enter(ctx: Frame<T.OnOwnerSwitchIn>, content: Content) {
+    mentalDomain(ctx, content)
+  }
 }
 
 @effect({ id: 'speed-when-below-half', sourceKind: 'petMark' })
 export class MentalDomainSpeed {
-  @on(T.TurnEnd)
-  static apply(ctx: Frame<T.TurnEnd>) {
-    const pet = ctx.read(targets.ownerPet.first())
-    if (pet && conditions.ownerIsActive(ctx) && pet.currentHp * 2 < pet.stat.maxHp && conditions.chance(15)(ctx))
-      ops.changeStatStage('spe', 1)(ctx, [pet])
+  static create(content: Content) {
+    const chance = numberParam({ default: 15, role: 'triggerChance' })
+    return defineCodeEffect({
+      id: content.id('speed-when-below-half'),
+      sourceKind: 'petMark',
+      triggers: [T.TurnEnd],
+      parameters: { chance },
+      operations: [{ operation: 'changeStatStage', target: 'self', stat: 'spe', direction: 'up' }],
+      apply(ctx) {
+        const pet = ctx.read(targets.ownerPet.first())
+        if (
+          pet &&
+          conditions.ownerIsActive(ctx) &&
+          pet.currentHp * 2 < pet.stat.maxHp &&
+          conditions.chance(chance)(ctx)
+        )
+          ops.changeStatStage('spe', 1)(ctx, [pet])
+      },
+    })
   }
 }
