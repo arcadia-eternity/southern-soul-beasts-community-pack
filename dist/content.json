@@ -1988,7 +1988,8 @@
       {
         "id": "mark_niliufeng",
         "config": {
-          "persistent": true
+          "persistent": true,
+          "keepOnSwitchOut": true
         },
         "behaviors": [
           {
@@ -2053,6 +2054,7 @@
         "id": "mark_shifuchong",
         "config": {
           "persistent": true,
+          "keepOnSwitchOut": true,
           "stackable": true,
           "maxStacks": 20,
           "stackStrategy": "stack"
