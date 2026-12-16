@@ -43,6 +43,7 @@
 - id: mark_niliufeng
   config:
     persistent: true
+    keepOnSwitchOut: true
   behaviors:
     - useId: reduce-speed-by-quarter
       definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: reduce-speed-by-quarter } }

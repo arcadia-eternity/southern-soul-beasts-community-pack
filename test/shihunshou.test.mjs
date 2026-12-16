@@ -131,3 +131,22 @@ test('低等级的巨钳虫腕和蚀神分别造成至少100和200点技能伤�
     assert.equal(before - b.activePet.currentHp, floor)
   }
 })
+
+test('蚀附虫留在原目标身上，换回后仍可引爆', async t => {
+  const { a, b, round } = await scenario(t, {
+    left: beast(['xuejichong', 'chonghuanshajie']),
+    right: beast(['chongjian'], { reserve: [{ species: 'pet_xiuxiu', skills: ['skill_qili'] }] }),
+  })
+  const target = b.activePet
+  await round('xuejichong')
+  await round(undefined, 'switch')
+  assert.equal(stacks(target, 'shifuchong'), 5)
+  assert.equal(stacks(b.activePet, 'shifuchong'), 0)
+  await round(undefined, 'switch')
+  assert.equal(b.activePet, target)
+  const before = target.currentHp
+  a.currentRage = 100
+  await round('chonghuanshajie')
+  assert.equal(before - target.currentHp, 150)
+  assert.equal(stacks(target, 'shifuchong'), 0)
+})

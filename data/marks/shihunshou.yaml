@@ -41,6 +41,7 @@
 - id: mark_shifuchong
   config:
     persistent: true
+    keepOnSwitchOut: true
     stackable: true
     maxStacks: 20
     stackStrategy: stack
