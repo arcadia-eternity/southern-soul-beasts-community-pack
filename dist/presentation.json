@@ -7,10 +7,7 @@
         "kind": "marks",
         "id": "mark_ability_hunshi"
       },
-      "icon": {
-        "namespace": "base",
-        "id": "mark:default-ability"
-      }
+      "icon": "feature-icon-1430"
     },
     {
       "id": "mark_ability_huntong",
@@ -18,10 +15,7 @@
         "kind": "marks",
         "id": "mark_ability_huntong"
       },
-      "icon": {
-        "namespace": "base",
-        "id": "mark:default-ability"
-      }
+      "icon": "feature-icon-1429"
     },
     {
       "id": "mark_ability_shenyuan",
@@ -29,10 +23,7 @@
         "kind": "marks",
         "id": "mark_ability_shenyuan"
       },
-      "icon": {
-        "namespace": "base",
-        "id": "mark:default-ability"
-      }
+      "icon": "feature-icon-1431"
     },
     {
       "id": "mark_chongqunbilei",
@@ -56,10 +47,7 @@
         "kind": "marks",
         "id": "mark_emblem_chongshi"
       },
-      "icon": {
-        "namespace": "base",
-        "id": "mark:default-emblem"
-      }
+      "icon": "emblem-icon-300430"
     },
     {
       "id": "mark_emblem_fengtong",
@@ -67,10 +55,7 @@
         "kind": "marks",
         "id": "mark_emblem_fengtong"
       },
-      "icon": {
-        "namespace": "base",
-        "id": "mark:default-emblem"
-      }
+      "icon": "emblem-icon-300429"
     },
     {
       "id": "mark_emblem_xinzhi",
@@ -78,10 +63,7 @@
         "kind": "marks",
         "id": "mark_emblem_xinzhi"
       },
-      "icon": {
-        "namespace": "base",
-        "id": "mark:default-emblem"
-      }
+      "icon": "emblem-icon-300431"
     },
     {
       "id": "mark_fengtonglingyu",
@@ -993,6 +975,48 @@
   ],
   "defaultLocale": "zh-CN",
   "resources": [
+    {
+      "kind": "http",
+      "id": "emblem-icon-300429",
+      "source": "https://seer2-resource.yuuinih.com/png/emblem/300429.png",
+      "mime": "image/png",
+      "sha256": "584f2194225d7ad479f5faca17aec1657d9cb7fa3dbcfc770fddd1188a3faab8"
+    },
+    {
+      "kind": "http",
+      "id": "emblem-icon-300430",
+      "source": "https://seer2-resource.yuuinih.com/png/emblem/300430.png",
+      "mime": "image/png",
+      "sha256": "8a3fcecc1042c237dd3be143d5f2b10a4c54ed6400c2b30a8c4c28f3ea07b3e4"
+    },
+    {
+      "kind": "http",
+      "id": "emblem-icon-300431",
+      "source": "https://seer2-resource.yuuinih.com/png/emblem/300431.png",
+      "mime": "image/png",
+      "sha256": "12f7ddc1ac66ccff09c00ee068ae3b27a95dc606b99ead84a61a4d8385dd5caa"
+    },
+    {
+      "kind": "http",
+      "id": "feature-icon-1429",
+      "source": "https://seer2-resource.yuuinih.com/png/feature/1429.png",
+      "mime": "image/png",
+      "sha256": "bb85f60a4295f4554e4eb6399c3811f59b5db4f859556b1348c665730918be77"
+    },
+    {
+      "kind": "http",
+      "id": "feature-icon-1430",
+      "source": "https://seer2-resource.yuuinih.com/png/feature/1430.png",
+      "mime": "image/png",
+      "sha256": "e891969b954366547192748a0696ec89e3c7f860d4394d2123814785eddb59a1"
+    },
+    {
+      "kind": "http",
+      "id": "feature-icon-1431",
+      "source": "https://seer2-resource.yuuinih.com/png/feature/1431.png",
+      "mime": "image/png",
+      "sha256": "b9f92c9f10c82eb93bd5b661b93dbdfdfe5abc1d0bd2d54cb0c6fbc6529abb94"
+    },
     {
       "kind": "http",
       "id": "icon-11052",
