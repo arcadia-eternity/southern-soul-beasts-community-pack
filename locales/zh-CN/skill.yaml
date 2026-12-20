@@ -36,7 +36,7 @@ skill_juqianchongwan:
   description: <guaranteedHit>必中</guaranteedHit> 造成伤害不低于威力
 skill_shihunchongqun:
   name: 蚀魂虫群
-  description: 50%使对手<mark>mark_zhongdu</mark>
+  description: <guaranteedHit>必中</guaranteedHit> 50%使对手<mark>mark_zhongdu</mark>
 skill_tunshifuchong:
   name: 吞蚀腐虫
   description: 强化自身双防1级并恢复自身最大体力的12% 最多85点
@@ -48,7 +48,7 @@ skill_chongqunbilei:
   description: 弱化自身全能力2级并获得<mark>southern-soul-beasts-community:mark_chongqunbilei</mark> 具有单项6级弱化时无效
 skill_shishen:
   name: 蚀神
-  description: 造成伤害不低于200点
+  description: <guaranteedHit>必中</guaranteedHit> 造成伤害不低于200点
 skill_yizhao:
   name: 翼爪
   description: 5%<debuff>弱化对手物防1级</debuff>
@@ -87,7 +87,7 @@ skill_jufengjie:
   description: 后出手时<guaranteedHit>必中</guaranteedHit>
 skill_jufenglongjuan:
   name: 飓风龙卷
-  description: 使对手<mark>southern-soul-beasts-community:mark_ganlie</mark>
+  description: <guaranteedHit>必中</guaranteedHit> 使对手<mark>southern-soul-beasts-community:mark_ganlie</mark>
 skill_kuangfengchao:
   name: 狂风潮
   description: 附加<damage>速度值25%的伤害</damage> 最多150点
@@ -99,7 +99,7 @@ skill_tongshi:
   description: 使自身获得<mark>southern-soul-beasts-community:mark_tongshi</mark>
 skill_tongshen:
   name: 瞳神
-  description: 造成伤害不低于<damage>200点</damage>
+  description: <guaranteedHit>必中</guaranteedHit> 造成伤害不低于<damage>200点</damage>
 skill_yinianquan:
   name: 意念拳
   description: 吸收对手物防强化
@@ -139,7 +139,7 @@ skill_shiyinglichang:
   description: 使自身获得<mark>southern-soul-beasts-community:mark_shiyinglichang</mark>
 skill_qusuhundun:
   name: 曲速混沌
-  description: 使对手获得<mark>southern-soul-beasts-community:mark_hunluanlichang</mark>
+  description: <guaranteedHit>必中</guaranteedHit> 使对手获得<mark>southern-soul-beasts-community:mark_hunluanlichang</mark>
 skill_qusutiaoyue:
   name: 曲速跳跃
   description: 弱化双方双防1级 先出手时清除<mark>southern-soul-beasts-community:mark_niuqulichang</mark>
@@ -151,4 +151,4 @@ skill_zhulizhongchui:
   description: 先出手时每层<mark>southern-soul-beasts-community:mark_fuhelichang</mark>对虫/电/地面/超能/光/特质/精灵王/上古系增加80%威力
 skill_yuanshen:
   name: 原神
-  description: 造成伤害不低于200点
+  description: <guaranteedHit>必中</guaranteedHit> 造成伤害不低于200点

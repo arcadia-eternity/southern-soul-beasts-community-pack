@@ -112,6 +112,7 @@
   power: 175
   rage: 100
   accuracy: 100
+  sureHit: true
   behaviors:
     - useId: inflict-dry-crack
       definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: inflict-dry-crack } }
@@ -148,6 +149,7 @@
   power: 200
   rage: 100
   accuracy: 100
+  sureHit: true
   behaviors:
     - useId: min-damage-200
       definitionId: { $ref: { projectId: southern-soul-beasts-community, kind: behavior, id: min-damage-200 } }
