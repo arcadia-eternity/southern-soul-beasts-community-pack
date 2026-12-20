@@ -615,41 +615,29 @@
   target:
     kind: marks
     id: mark_ability_hunshi
-  icon:
-    namespace: base
-    id: mark:default-ability
+  icon: feature-icon-1430
 - id: mark_emblem_chongshi
   target:
     kind: marks
     id: mark_emblem_chongshi
-  icon:
-    namespace: base
-    id: mark:default-emblem
+  icon: emblem-icon-300430
 - id: mark_ability_huntong
   target:
     kind: marks
     id: mark_ability_huntong
-  icon:
-    namespace: base
-    id: mark:default-ability
+  icon: feature-icon-1429
 - id: mark_emblem_fengtong
   target:
     kind: marks
     id: mark_emblem_fengtong
-  icon:
-    namespace: base
-    id: mark:default-emblem
+  icon: emblem-icon-300429
 - id: mark_ability_shenyuan
   target:
     kind: marks
     id: mark_ability_shenyuan
-  icon:
-    namespace: base
-    id: mark:default-ability
+  icon: feature-icon-1431
 - id: mark_emblem_xinzhi
   target:
     kind: marks
     id: mark_emblem_xinzhi
-  icon:
-    namespace: base
-    id: mark:default-emblem
+  icon: emblem-icon-300431
