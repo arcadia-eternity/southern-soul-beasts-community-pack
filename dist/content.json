@@ -999,6 +999,7 @@
         "power": 175,
         "rage": 100,
         "accuracy": 100,
+        "sureHit": true,
         "behaviors": [
           {
             "useId": "inflict-dry-crack",
@@ -1403,6 +1404,7 @@
         "power": 200,
         "rage": 100,
         "accuracy": 100,
+        "sureHit": true,
         "behaviors": [
           {
             "useId": "min-damage-200",

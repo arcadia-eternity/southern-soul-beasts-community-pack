@@ -1368,7 +1368,7 @@
         },
         "skill_shihunchongqun": {
           "name": "蚀魂虫群",
-          "description": "50%使对手<mark>mark_zhongdu</mark>"
+          "description": "<guaranteedHit>必中</guaranteedHit> 50%使对手<mark>mark_zhongdu</mark>"
         },
         "skill_tunshifuchong": {
           "name": "吞蚀腐虫",
@@ -1384,7 +1384,7 @@
         },
         "skill_shishen": {
           "name": "蚀神",
-          "description": "造成伤害不低于200点"
+          "description": "<guaranteedHit>必中</guaranteedHit> 造成伤害不低于200点"
         },
         "skill_yizhao": {
           "name": "翼爪",
@@ -1436,7 +1436,7 @@
         },
         "skill_jufenglongjuan": {
           "name": "飓风龙卷",
-          "description": "使对手<mark>southern-soul-beasts-community:mark_ganlie</mark>"
+          "description": "<guaranteedHit>必中</guaranteedHit> 使对手<mark>southern-soul-beasts-community:mark_ganlie</mark>"
         },
         "skill_kuangfengchao": {
           "name": "狂风潮",
@@ -1452,7 +1452,7 @@
         },
         "skill_tongshen": {
           "name": "瞳神",
-          "description": "造成伤害不低于<damage>200点</damage>"
+          "description": "<guaranteedHit>必中</guaranteedHit> 造成伤害不低于<damage>200点</damage>"
         },
         "skill_yinianquan": {
           "name": "意念拳",
@@ -1504,7 +1504,7 @@
         },
         "skill_qusuhundun": {
           "name": "曲速混沌",
-          "description": "使对手获得<mark>southern-soul-beasts-community:mark_hunluanlichang</mark>"
+          "description": "<guaranteedHit>必中</guaranteedHit> 使对手获得<mark>southern-soul-beasts-community:mark_hunluanlichang</mark>"
         },
         "skill_qusutiaoyue": {
           "name": "曲速跳跃",
@@ -1520,7 +1520,7 @@
         },
         "skill_yuanshen": {
           "name": "原神",
-          "description": "造成伤害不低于200点"
+          "description": "<guaranteedHit>必中</guaranteedHit> 造成伤害不低于200点"
         }
       },
       "species": {
