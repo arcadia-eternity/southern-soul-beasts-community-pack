@@ -604,13 +604,6 @@
     kind: marks
     id: mark_nianlilingyu
   icon: icon-11520
-- id: mark_ganlie
-  target:
-    kind: marks
-    id: mark_ganlie
-  icon:
-    namespace: base
-    id: mark:mark_ganlie
 - id: mark_ability_hunshi
   target:
     kind: marks

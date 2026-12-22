@@ -16,9 +16,6 @@ mark_chongqunbilei:
 mark_tulongshiqi:
   name: 屠龙士气
   description: 对末日咆哮造成伤害增加40%
-mark_ganlie:
-  name: 干裂
-  description: 行动成功时失去最大体力的13% 命中率降低10% 对风系无效
 mark_ability_huntong:
   name: 魂瞳
   description: 免疫异常 先出手时<heal>恢复25点体力</heal>

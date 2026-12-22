@@ -139,60 +139,15 @@ export class SureHitIfLast {
 @effect({ id: 'inflict-dry-crack', sourceKind: 'skill' })
 export class InflictDryCrack {
   static create(content: EffectModuleContext) {
+    const dryCrack = content.marks.get('mark_ganlie' as baseMarkId)
+    if (!dryCrack) throw new Error('Missing base mark: mark_ganlie')
     return defineCodeEffect({
       id: content.id('inflict-dry-crack'),
       sourceKind: 'skill',
       triggers: [T.OnHit],
       when: conditions.selfUsesSkill,
-      apply: targets.skillTarget.apply(ops.addMark(localMark(content, 'mark_ganlie'))),
+      apply: targets.skillTarget.apply(ops.addMark(dryCrack)),
     })
-  }
-}
-
-@effect({ id: 'lose-13-percent-after-action-with-dry-crack', sourceKind: 'petMark' })
-export class DryCrack {
-  static create(content: EffectModuleContext) {
-    return defineCodeEffect({
-      id: content.id('lose-13-percent-after-action-with-dry-crack'),
-      sourceKind: 'petMark',
-      triggers: [T.AfterSkillHits, T.OnMarkCreated, T.OnBeforeAddMark],
-      operations: [
-        { operation: 'dealDamage', target: 'self' },
-        { operation: 'removeMark', target: 'self' },
-        { operation: 'refreshMarkDuration', target: 'self' },
-        'disableContext',
-      ],
-      markRelations: [
-        { operation: 'remove', target: 'self', markId: 'mark_ganlie' },
-        { operation: 'modify', target: 'self', markId: content.id('mark_ganlie') },
-      ],
-      apply(ctx) {
-        if (ctx.trigger === T.AfterSkillHits) return DryCrack.afterAction(ctx)
-        if (ctx.trigger === T.OnMarkCreated) return DryCrack.replaceBaseMark(ctx)
-        if (ctx.trigger === T.OnBeforeAddMark) return DryCrack.rejectDuplicate(ctx)
-      },
-    })
-  }
-
-  static afterAction(ctx: Frame<T.AfterSkillHits>) {
-    if (conditions.ownerUsesSkill(ctx)) {
-      const owner = ctx.parent.pet
-
-      ops.dealDamage(Math.floor((owner.stat.maxHp * 13) / 100))(ctx, [owner])
-    }
-  }
-
-  static replaceBaseMark(ctx: Frame<T.OnMarkCreated>) {
-    const owner = ctx.read(targets.ownerPet.first())
-    const previous = owner?.marks.find(m => m.isActive && m.baseId === 'mark_ganlie')
-    if (previous) ops.removeMark()(ctx, [previous])
-  }
-
-  static rejectDuplicate(ctx: Frame<T.OnBeforeAddMark>) {
-    if (conditions.ownerReceivesMark(ctx) && ctx.parent.baseMark.id === 'mark_ganlie') {
-      targets.sourceMark.apply(ops.refreshMarkDuration())(ctx)
-      ops.disableContext()(ctx, [ctx.parent])
-    }
   }
 }
 

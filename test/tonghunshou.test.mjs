@@ -81,26 +81,26 @@ test('先手恢复25体力并由强劲强化特攻', async t => {
   assert.equal(active(a.activePet,'stat_stage_spa_up')?.stack,1)
 })
 
-test('干裂在持有者成功行动后扣除13%最大体力且降低命中 待机不扣血', async t => {
-  const { a, b, round } = await scenario(t, { left: beast(['jufenglongjuan']) })
+test('飓风龙卷只施加环境提供的基础包干裂，不再注册同名魂兽印记', async t => {
+  const { a, b, round, project, events } = await scenario(t, { left: beast(['jufenglongjuan']) })
+  const definitions = project.environment.data.marks.filter(m => m.id === 'mark_ganlie' || m.id === mark('ganlie'))
+  assert.deepEqual(definitions.map(m => m.id), ['mark_ganlie'])
   const target = b.activePet
   target.attributeSystem.updateBaseValue('maxHp', 10000)
   target.currentHp = target.stat.maxHp
-  const accuracy = target.stat.accuracy
   a.currentRage = 100
   await round('jufenglongjuan')
-  assert.ok(has(target,'ganlie'))
-  assert.ok(Math.abs(target.stat.accuracy - accuracy * 0.9) < 1)
-  target.currentHp = target.stat.maxHp
-  await round()
-  assert.equal(target.currentHp, target.stat.maxHp)
-  await round(undefined,'skill_qili')
-  assert.equal(target.currentHp, target.stat.maxHp - Math.floor(target.stat.maxHp * 13 / 100))
+  const applied = events.filter(e => e.type === 'MARK_APPLY' && e.data.target === target.id &&
+    [mark('ganlie'), 'mark_ganlie'].includes(e.data.baseMarkId))
+  assert.deepEqual(applied.map(e => e.data.baseMarkId), ['mark_ganlie'])
+  assert.ok(active(target, 'mark_ganlie'))
+  assert.equal(has(target, 'ganlie'), false)
 })
 
 test('风系免疫干裂', async t => {
   const { a, b, round } = await scenario(t, { left: beast(['jufenglongjuan']), right: beast(['tafeng']) })
   a.currentRage = 100
   await round('jufenglongjuan')
-  assert.equal(has(b.activePet,'ganlie'), false)
+  assert.equal(active(b.activePet, 'mark_ganlie'), undefined)
+  assert.equal(has(b.activePet, 'ganlie'), false)
 })

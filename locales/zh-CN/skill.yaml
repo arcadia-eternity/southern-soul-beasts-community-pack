@@ -87,7 +87,7 @@ skill_jufengjie:
   description: 后出手时<guaranteedHit>必中</guaranteedHit>
 skill_jufenglongjuan:
   name: 飓风龙卷
-  description: <guaranteedHit>必中</guaranteedHit> 使对手<mark>southern-soul-beasts-community:mark_ganlie</mark>
+  description: <guaranteedHit>必中</guaranteedHit> 使对手<mark>mark_ganlie</mark>
 skill_kuangfengchao:
   name: 狂风潮
   description: 附加<damage>速度值25%的伤害</damage> 最多150点
