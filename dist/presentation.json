@@ -82,17 +82,6 @@
       "icon": "icon-11514"
     },
     {
-      "id": "mark_ganlie",
-      "target": {
-        "kind": "marks",
-        "id": "mark_ganlie"
-      },
-      "icon": {
-        "namespace": "base",
-        "id": "mark:mark_ganlie"
-      }
-    },
-    {
       "id": "mark_hunluanlichang",
       "target": {
         "kind": "marks",
@@ -1252,10 +1241,6 @@
           "name": "屠龙士气",
           "description": "对末日咆哮造成伤害增加40%"
         },
-        "mark_ganlie": {
-          "name": "干裂",
-          "description": "行动成功时失去最大体力的13% 命中率降低10% 对风系无效"
-        },
         "mark_ability_huntong": {
           "name": "魂瞳",
           "description": "免疫异常 先出手时<heal>恢复25点体力</heal>"
@@ -1436,7 +1421,7 @@
         },
         "skill_jufenglongjuan": {
           "name": "飓风龙卷",
-          "description": "<guaranteedHit>必中</guaranteedHit> 使对手<mark>southern-soul-beasts-community:mark_ganlie</mark>"
+          "description": "<guaranteedHit>必中</guaranteedHit> 使对手<mark>mark_ganlie</mark>"
         },
         "skill_kuangfengchao": {
           "name": "狂风潮",

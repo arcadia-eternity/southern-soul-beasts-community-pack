@@ -1890,37 +1890,6 @@
         ]
       },
       {
-        "id": "mark_ganlie",
-        "config": {
-          "duration": 3,
-          "persistent": false,
-          "stackable": true,
-          "stackStrategy": "refresh",
-          "durationClock": {
-            "kind": "globalRound"
-          }
-        },
-        "tags": [
-          "status"
-        ],
-        "effect": [
-          "effect_mark_require_non_wind_target",
-          "effect_mark_reduce_accuracy_10"
-        ],
-        "behaviors": [
-          {
-            "useId": "lose-13-percent-after-action-with-dry-crack",
-            "definitionId": {
-              "$ref": {
-                "projectId": "southern-soul-beasts-community",
-                "kind": "behavior",
-                "id": "lose-13-percent-after-action-with-dry-crack"
-              }
-            }
-          }
-        ]
-      },
-      {
         "id": "mark_hunluanlichang",
         "config": {
           "persistent": false,
