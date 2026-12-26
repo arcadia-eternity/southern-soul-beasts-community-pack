@@ -1,5 +1,6 @@
 import {
   defineCodeEffect,
+  effect,
   numberParam,
   BaseStatLevelMark,
   conditions,
@@ -12,10 +13,9 @@ import {
   values,
   type EffectModuleContext as Content,
   type NativeEffectContext as Frame,
+  type NativeEffectTrigger,
   type Pet,
 } from '@arcadia-eternity/content-sdk'
-import { effect } from '@arcadia-eternity/battle/effect-loading'
-import type { CodeEffectModuleContext, NativeEffectTrigger } from '@arcadia-eternity/battle/authoring'
 
 const compound = 'mark_fuhelichang'
 const warp = 'mark_niuqulichang'
@@ -87,7 +87,7 @@ export class GrantCompound {
 
 @effect({ id: 'compound-field-strength', sourceKind: 'petMark' })
 export class CompoundField {
-  static create({ id, sdk }: CodeEffectModuleContext) {
+  static create({ id, sdk }: Content) {
     return sdk.defineNativeBehavior({
       id: id('compound-field-strength'),
       sourceKind: 'petMark',

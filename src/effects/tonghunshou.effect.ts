@@ -5,13 +5,13 @@ import {
   targets,
   EffectTrigger as T,
   type NativeEffectContext as Frame,
+  type NativeEffectTrigger,
   type EffectModuleContext,
   type baseMarkId,
   type Value,
   defineCodeEffect,
+  effect,
 } from '@arcadia-eternity/content-sdk'
-import { effect } from '@arcadia-eternity/battle/effect-loading'
-import type { CodeEffectModuleContext, NativeEffectTrigger } from '@arcadia-eternity/battle/authoring'
 
 function localMark(content: EffectModuleContext, id: string) {
   const mark = content.marks.get(content.id(id) as baseMarkId)
@@ -226,7 +226,7 @@ export class WindDomainOnEntry {
 
 @effect({ id: 'speed-15-percent-below-half', sourceKind: 'petMark' })
 export class SpeedBelowHalfHp {
-  static create({ id, sdk }: CodeEffectModuleContext) {
+  static create({ id, sdk }: EffectModuleContext) {
     return sdk.defineNativeBehavior({
       id: id('speed-15-percent-below-half'),
       sourceKind: 'petMark',
