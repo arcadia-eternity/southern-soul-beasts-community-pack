@@ -27,6 +27,7 @@ function parasites(pet: Pet, content: EffectModuleContext) {
 }
 
 const stages = ['atk', 'def', 'spa', 'spd', 'spe'] as const
+const drops = stages.map(stat => 'stat_stage_' + stat + '_down')
 
 function minimumStage(pet: Pet) {
   return pet.marks.some(
@@ -91,6 +92,7 @@ export class DomainDrainAndGrantDragonMorale {
       id: content.id('domain-drain-and-grant-dragon-morale'),
       sourceKind: 'petMark',
       triggers: [T.TurnEnd, T.OnOwnerSwitchOut],
+      markRelations: [{ operation: 'add', target: 'ally', markId: content.id('mark_tulongshiqi') }],
       operations: [
         { operation: 'dealDamage', target: 'opponent' },
         { operation: 'addMark', target: 'ally' },
@@ -158,7 +160,10 @@ export class DetonateParasites {
         { operation: 'consumeStacks', target: 'skillTarget' },
         { operation: 'dealDamage', target: 'skillTarget' },
       ],
-      markRelations: [{ operation: 'consume', target: 'skillTarget', markId: content.id('mark_shifuchong') }],
+      markRelations: [
+        { operation: 'check', target: 'skillTarget', markId: content.id('mark_shifuchong') },
+        { operation: 'consume', target: 'skillTarget', markId: content.id('mark_shifuchong') },
+      ],
       apply(ctx) {
         const target = ctx.parent.actualTarget
         if (!conditions.selfUsesSkill(ctx) || !target) return
@@ -234,7 +239,7 @@ export class DrainQuarterDoubleWhenLast {
       id: content.id('drain-quarter-double-when-last'),
       sourceKind: 'skill',
       triggers: [T.OnDamage],
-      operations: ['heal'],
+      operations: [{ operation: 'heal', target: 'self' }],
       apply(ctx) {
         const use = contexts.nearestSkillUse(ctx)
         if (!conditions.selfUsesSkill(ctx) || ctx.parent.origin.trigger === 'effect' || !use) return
@@ -336,10 +341,13 @@ export class LowerStagesToGainBarrier {
       sourceKind: 'skill',
       triggers: [T.BeforeHit],
       operations: [
-        { operation: 'changeStatStage', target: 'self', direction: 'down' },
+        ...stages.map(stat => ({ operation: 'changeStatStage', target: 'self', stat, direction: 'down' }) as const),
         { operation: 'addMark', target: 'self' },
       ],
-      markRelations: [{ operation: 'add', target: 'self', markId: content.id('mark_chongqunbilei') }],
+      markRelations: [
+        { operation: 'check', target: 'self', markId: drops },
+        { operation: 'add', target: 'self', markId: content.id('mark_chongqunbilei') },
+      ],
       apply(ctx) {
         const pet = ctx.parent.pet
         if (!conditions.selfUsesSkill(ctx) || minimumStage(pet)) return
@@ -357,6 +365,7 @@ export class PreventSkillDamageUnlessStageMinimum {
       id: content.id('prevent-skill-damage-unless-stage-minimum'),
       sourceKind: 'petMark',
       triggers: [T.OnDamageReplacement],
+      markRelations: [{ operation: 'check', target: 'self', markId: drops }],
       when: ctx =>
         Boolean(
           conditions.selfBeDamaged(ctx) && ctx.parent.origin.trigger !== 'effect' && !minimumStage(ctx.parent.target),
