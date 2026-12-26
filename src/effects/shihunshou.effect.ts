@@ -50,7 +50,7 @@ export class InfestOnAttackHit {
         conditions.ownerUsesSkill(ctx) &&
         ctx.parent.category !== 'Status' &&
         ctx.parent.actualTarget !== undefined &&
-        ctx.parent.actualTarget !== ctx.parent.pet,
+        ctx.parent.actualTarget.owner !== ctx.parent.origin,
       apply: targets.skillTarget.apply(ops.addMark(localMark(content, 'shifuchong'), { stack: 1 })),
     })
   }
