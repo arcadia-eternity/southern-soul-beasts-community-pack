@@ -1,14 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
-
-// The pinned SDK only supports singles. Run against a built doubles engine.
-const root = process.env.ARCADIA_WORKSPACE
-assert.ok(root, 'Set ARCADIA_WORKSPACE to a built Arcadia checkout')
-const load = file => import(pathToFileURL(resolve(root, 'packages', file)))
-const { prepareContentPack, cancelled, setGlobalLogger } = await load('content-dev/dist/testing.js')
-const { prepareSandboxContent } = await load('battle/dist/sandbox-effects.js')
+import { prepareContentPack, cancelled, setGlobalLogger } from '@arcadia-eternity/content-sdk/testing'
+import { prepareSandboxContent } from '@arcadia-eternity/battle/sandbox/effects'
 
 test('重力场只禁止印记持有者换场', async t => {
   setGlobalLogger({ debug() {}, info() {}, warn() {}, error: console.error })
