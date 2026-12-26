@@ -48,6 +48,7 @@
 - id: mark_chongqunbilei
   config:
     persistent: false
+    keepOnSwitchOut: true
     duration: 2
     durationClock:
       kind: globalRound
@@ -62,6 +63,7 @@
 - id: mark_tulongshiqi
   config:
     persistent: true
+    keepOnSwitchOut: true
   behaviors:
     - useId: damage-against-apocalypse-roar
       definitionId:

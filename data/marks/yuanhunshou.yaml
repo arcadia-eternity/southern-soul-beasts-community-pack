@@ -31,6 +31,7 @@
 - id: mark_fuhelichang
   config:
     persistent: false
+    keepOnSwitchOut: true
     duration: 10
     stackable: true
     maxStacks: 4

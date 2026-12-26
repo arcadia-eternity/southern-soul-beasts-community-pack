@@ -63,6 +63,7 @@
   config:
     duration: 5
     persistent: false
+    keepOnSwitchOut: true
     stackable: true
     stackStrategy: refresh
     durationClock: { kind: globalRound }
