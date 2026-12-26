@@ -1235,11 +1235,11 @@
         },
         "mark_chongqunbilei": {
           "name": "虫群壁垒",
-          "description": "<buff>免疫所有技能伤害</buff> 当自身任意属性达到最低时无效"
+          "description": "<buff>免疫所有技能伤害</buff> 当自身任意属性达到最低时无效。换场保留"
         },
         "mark_tulongshiqi": {
           "name": "屠龙士气",
-          "description": "对末日咆哮<damage>造成伤害增加40%</damage>"
+          "description": "对末日咆哮<damage>造成伤害增加40%</damage>。换场保留"
         },
         "mark_ability_huntong": {
           "name": "魂瞳",
@@ -1267,7 +1267,7 @@
         },
         "mark_tongshi": {
           "name": "瞳噬",
-          "description": "免疫<status>不良</status>"
+          "description": "免疫<status>不良</status>。换场保留"
         },
         "mark_ability_shenyuan": {
           "name": "神原",
@@ -1279,7 +1279,7 @@
         },
         "mark_fuhelichang": {
           "name": "复合力场",
-          "description": "每回合变为1~4层 攻击时<buff>提升层数百分比的速度值</buff>"
+          "description": "每回合变为1~4层 攻击时<buff>提升层数百分比的速度值</buff>。换场保留"
         },
         "mark_niuqulichang": {
           "name": "扭曲力场",

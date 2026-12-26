@@ -1741,6 +1741,7 @@
         "id": "mark_chongqunbilei",
         "config": {
           "persistent": false,
+          "keepOnSwitchOut": true,
           "duration": 2,
           "durationClock": {
             "kind": "globalRound"
@@ -1871,6 +1872,7 @@
         "id": "mark_fuhelichang",
         "config": {
           "persistent": false,
+          "keepOnSwitchOut": true,
           "duration": 10,
           "stackable": true,
           "maxStacks": 4,
@@ -2057,6 +2059,7 @@
         "config": {
           "duration": 5,
           "persistent": false,
+          "keepOnSwitchOut": true,
           "stackable": true,
           "stackStrategy": "refresh",
           "durationClock": {
@@ -2070,7 +2073,8 @@
       {
         "id": "mark_tulongshiqi",
         "config": {
-          "persistent": true
+          "persistent": true,
+          "keepOnSwitchOut": true
         },
         "behaviors": [
           {
