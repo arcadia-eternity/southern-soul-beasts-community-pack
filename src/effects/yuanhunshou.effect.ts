@@ -323,7 +323,8 @@ export class BlockLivingSwitch {
       operations: ['disableSelections'],
       apply(ctx) {
         const pet = ctx.read(targets.ownerPet.first())
-        if (pet && pet.currentHp > 0 && ctx.parent.player.activePet?.id === pet.id)
+        const event: typeof ctx.parent & { pet?: Pet } = ctx.parent
+        if (pet && pet.currentHp > 0 && (event.pet ?? event.player.activePet) === pet)
           ctx.ops.disableSelections(choice => choice.type === 'switch-pet')
       },
     })

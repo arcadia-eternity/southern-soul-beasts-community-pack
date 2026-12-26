@@ -10,6 +10,7 @@
     "rename": "arcadia-content rename",
     "check": "arcadia-content check",
     "build": "arcadia-content build",
+    "test:doubles": "npm run build && node --test test/doubles.mjs",
     "test": "npm run build && node --test test/*.test.mjs",
     "demo": "npm run build && arcadia-content demo",
     "preview": "npm run build && arcadia-content preview",
